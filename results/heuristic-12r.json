@@ -1,0 +1,1497 @@
+{
+  "aggregate": {
+    "n_runs": 200,
+    "backends": [
+      "heuristic"
+    ],
+    "verdicts": {
+      "guilty": 1,
+      "not_guilty": 0,
+      "hung": 199
+    },
+    "mean_not_guilty_trajectory": [
+      1.0,
+      1.04,
+      1.255,
+      1.65,
+      2.56,
+      3.63,
+      4.605,
+      4.98,
+      5.08,
+      5.12,
+      5.13,
+      5.075,
+      5.03
+    ],
+    "mean_switches_to_not_guilty_per_round": [
+      0.04,
+      0.215,
+      0.405,
+      0.935,
+      1.095,
+      1.05,
+      0.585,
+      0.39,
+      0.315,
+      0.32,
+      0.235,
+      0.21
+    ],
+    "mean_switches_to_guilty_per_round": [
+      0.0,
+      0.0,
+      0.01,
+      0.025,
+      0.025,
+      0.075,
+      0.21,
+      0.29,
+      0.275,
+      0.31,
+      0.29,
+      0.255
+    ],
+    "dtw_mean": 20.5,
+    "dtw_std": 6.322,
+    "spearman_mean": 0.751,
+    "spearman_defined_runs": 199,
+    "tipping_rate": 0.545,
+    "dissident_holdout_mean": 9.83,
+    "argument_discovery_rate": {
+      "knife": 0.995,
+      "train_noise": 0.995,
+      "old_man_timing": 0.995,
+      "eyesight": 0.995,
+      "alibi_stress": 1.0,
+      "threat_figure_of_speech": 0.995,
+      "wound_angle": 1.0
+    },
+    "failed_turn_rate": 0.0
+  },
+  "film": {
+    "not_guilty_trajectory": [
+      1,
+      2,
+      4,
+      6,
+      9,
+      11,
+      12
+    ],
+    "switches_to_not_guilty_per_vote": [
+      1,
+      2,
+      2,
+      3,
+      2,
+      1
+    ],
+    "switches_to_guilty": 0,
+    "tipping_vote": 3,
+    "verdict": "not_guilty",
+    "dissident_holdout_votes": 3
+  },
+  "runs": [
+    {
+      "run_id": "0000",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 2 2 3 2 2 1 1 2",
+      "dtw_to_film": 35.0,
+      "switch_order_spearman": 0.7540067688419354
+    },
+    {
+      "run_id": "0001",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 4 4 4 4 4 3 3 3",
+      "dtw_to_film": 25.0,
+      "switch_order_spearman": 0.8487815428759521
+    },
+    {
+      "run_id": "0002",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 7 6 5 5 7 7 7 7",
+      "dtw_to_film": 16.0,
+      "switch_order_spearman": 0.8387707641246901
+    },
+    {
+      "run_id": "0003",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 2 4 5 4 5 5 5 4",
+      "dtw_to_film": 20.0,
+      "switch_order_spearman": 0.8901489323973532
+    },
+    {
+      "run_id": "0004",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 2 5 7 6 5 4 6 6",
+      "dtw_to_film": 19.0,
+      "switch_order_spearman": 0.843530637217056
+    },
+    {
+      "run_id": "0005",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 4 4 4 4 3 4 4",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.8487815428759521
+    },
+    {
+      "run_id": "0006",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 2 5 5 3 4 3 3 4",
+      "dtw_to_film": 27.0,
+      "switch_order_spearman": 0.799960819205096
+    },
+    {
+      "run_id": "0007",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 1 2 2 3 4 3 2",
+      "dtw_to_film": 26.0,
+      "switch_order_spearman": 0.568664322869616
+    },
+    {
+      "run_id": "0008",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 2 2 3 5 4 4 3 3",
+      "dtw_to_film": 26.0,
+      "switch_order_spearman": 0.7004862622380466
+    },
+    {
+      "run_id": "0009",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 5 6 5 5 6 5 5",
+      "dtw_to_film": 19.0,
+      "switch_order_spearman": 0.676859209554854
+    },
+    {
+      "run_id": "0010",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 3 4 5 5 5 5 5 4",
+      "dtw_to_film": 22.0,
+      "switch_order_spearman": 0.7875737434892631
+    },
+    {
+      "run_id": "0011",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 3 6 6 6 6 6 6 7",
+      "dtw_to_film": 12.0,
+      "switch_order_spearman": 0.4253486836000449
+    },
+    {
+      "run_id": "0012",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 6 5 5 6 5 3 5 5 6",
+      "dtw_to_film": 24.0,
+      "switch_order_spearman": 0.9048446098763069
+    },
+    {
+      "run_id": "0013",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 3 5 7 7 7 6 6 7",
+      "dtw_to_film": 16.0,
+      "switch_order_spearman": 0.6227054110019129
+    },
+    {
+      "run_id": "0014",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 2 2 2 3 4 4 4",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.5223287113765362
+    },
+    {
+      "run_id": "0015",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 3 4 6 6 7 7 7 7 6",
+      "dtw_to_film": 15.0,
+      "switch_order_spearman": 0.6877277806201334
+    },
+    {
+      "run_id": "0016",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 2 4 4 5 5 4 4 3 3",
+      "dtw_to_film": 26.0,
+      "switch_order_spearman": 0.8031121478962787
+    },
+    {
+      "run_id": "0017",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 4 5 6 7 6 5 5 5 5",
+      "dtw_to_film": 20.0,
+      "switch_order_spearman": 0.9007455005862244
+    },
+    {
+      "run_id": "0018",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 7 7 7 8 8 9 9 9",
+      "dtw_to_film": 11.0,
+      "switch_order_spearman": 0.916589396432755
+    },
+    {
+      "run_id": "0019",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 3 3 3 3 3 3 4",
+      "dtw_to_film": 28.0,
+      "switch_order_spearman": 0.5813013078222742
+    },
+    {
+      "run_id": "0020",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 3 5 7 7 7 8 8 8",
+      "dtw_to_film": 14.0,
+      "switch_order_spearman": 0.879084286143269
+    },
+    {
+      "run_id": "0021",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 4 6 6 7 6 6 8 9 9",
+      "dtw_to_film": 7.0,
+      "switch_order_spearman": 0.7459761489126472
+    },
+    {
+      "run_id": "0022",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 4 5 6 6 6 7 7 7 7",
+      "dtw_to_film": 13.0,
+      "switch_order_spearman": 0.5126487418166086
+    },
+    {
+      "run_id": "0023",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 2 3 4 6 6 6 6",
+      "dtw_to_film": 15.0,
+      "switch_order_spearman": 0.7156319111513016
+    },
+    {
+      "run_id": "0024",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 3 5 5 4 4 3 3",
+      "dtw_to_film": 27.0,
+      "switch_order_spearman": 0.7042067109632394
+    },
+    {
+      "run_id": "0025",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 2 4 5 7 5 5 4 4",
+      "dtw_to_film": 22.0,
+      "switch_order_spearman": 0.9193195268933566
+    },
+    {
+      "run_id": "0026",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 5 6 6 5 6 6 7 7 7",
+      "dtw_to_film": 13.0,
+      "switch_order_spearman": 0.7730249988905165
+    },
+    {
+      "run_id": "0027",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 2 3 4 4 2 2 2 1",
+      "dtw_to_film": 32.0,
+      "switch_order_spearman": 0.846677991828095
+    },
+    {
+      "run_id": "0028",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 4 4 5 5 4 3 3",
+      "dtw_to_film": 24.0,
+      "switch_order_spearman": 0.6448634488034157
+    },
+    {
+      "run_id": "0029",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 4 7 7 7 8 8 8 8 8",
+      "dtw_to_film": 13.0,
+      "switch_order_spearman": 0.9164605893890609
+    },
+    {
+      "run_id": "0030",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 4 6 6 6 7 7 7 8 8",
+      "dtw_to_film": 12.0,
+      "switch_order_spearman": 0.8964584733508076
+    },
+    {
+      "run_id": "0031",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 5 5 4 4 4 4 4",
+      "dtw_to_film": 24.0,
+      "switch_order_spearman": 0.6809885176117442
+    },
+    {
+      "run_id": "0032",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 2 5 4 5 5 5 4",
+      "dtw_to_film": 20.0,
+      "switch_order_spearman": 0.6571106729184718
+    },
+    {
+      "run_id": "0033",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 3 4 4 4 4 4 4 3",
+      "dtw_to_film": 24.0,
+      "switch_order_spearman": 0.846677991828095
+    },
+    {
+      "run_id": "0034",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 3 5 5 6 6 6 5 5",
+      "dtw_to_film": 19.0,
+      "switch_order_spearman": 0.7459232089778118
+    },
+    {
+      "run_id": "0035",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 6 8 8 8 8 8 9 10 10",
+      "dtw_to_film": 10.0,
+      "switch_order_spearman": 0.8210100514876787
+    },
+    {
+      "run_id": "0036",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 1 2 3 4 4 4 4 3 4",
+      "dtw_to_film": 25.0,
+      "switch_order_spearman": 0.4697653086634056
+    },
+    {
+      "run_id": "0037",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 3 4 4 4 4 4 4 4",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.846677991828095
+    },
+    {
+      "run_id": "0038",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 3 5 6 6 6 5 5 5 5",
+      "dtw_to_film": 20.0,
+      "switch_order_spearman": 0.7189644870516035
+    },
+    {
+      "run_id": "0039",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 3 4 4 4 4 4 4 4 4",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.846677991828095
+    },
+    {
+      "run_id": "0040",
+      "verdict": "guilty",
+      "not_guilty_trajectory": "1 1 1 1 0",
+      "dtw_to_film": 39.0,
+      "switch_order_spearman": null
+    },
+    {
+      "run_id": "0041",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 5 6 6 6 5 6 6 7 7",
+      "dtw_to_film": 13.0,
+      "switch_order_spearman": 0.9209723670992277
+    },
+    {
+      "run_id": "0042",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 2 3 5 5 4 4 4",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.5538704468250197
+    },
+    {
+      "run_id": "0043",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 3 6 6 6 5 4 4 4",
+      "dtw_to_film": 22.0,
+      "switch_order_spearman": 0.5694959165293422
+    },
+    {
+      "run_id": "0044",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 4 4 5 4 4 5 5 5",
+      "dtw_to_film": 19.0,
+      "switch_order_spearman": 0.6448634488034157
+    },
+    {
+      "run_id": "0045",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 2 3 4 4 4 4 4",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.4507191299781401
+    },
+    {
+      "run_id": "0046",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 4 6 8 8 8 9 9 9 9",
+      "dtw_to_film": 8.0,
+      "switch_order_spearman": 0.8046594982078854
+    },
+    {
+      "run_id": "0047",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 3 3 4 3 3 3 2 2",
+      "dtw_to_film": 31.0,
+      "switch_order_spearman": 0.8424473522574749
+    },
+    {
+      "run_id": "0048",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 4 5 5 5 5 5 5 4",
+      "dtw_to_film": 22.0,
+      "switch_order_spearman": 0.6209716054434575
+    },
+    {
+      "run_id": "0049",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 3 3 3 4 4 4 4 4 4 4",
+      "dtw_to_film": 25.0,
+      "switch_order_spearman": 0.5764113462814302
+    },
+    {
+      "run_id": "0050",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 2 3 6 7 7 7 7 7 7 7 7 8",
+      "dtw_to_film": 17.0,
+      "switch_order_spearman": 0.825544909344624
+    },
+    {
+      "run_id": "0051",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 3 3 3 4 3 3 3",
+      "dtw_to_film": 28.0,
+      "switch_order_spearman": 0.671424205558589
+    },
+    {
+      "run_id": "0052",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 4 6 6 6 6 6 6 6",
+      "dtw_to_film": 14.0,
+      "switch_order_spearman": 0.6867154203500804
+    },
+    {
+      "run_id": "0053",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 3 8 6 6 7 6 7 7",
+      "dtw_to_film": 15.0,
+      "switch_order_spearman": 0.8288036333110549
+    },
+    {
+      "run_id": "0054",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 2 2 2 3 4 3 3 3",
+      "dtw_to_film": 26.0,
+      "switch_order_spearman": 0.7708560821121462
+    },
+    {
+      "run_id": "0055",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 3 4 4 5 5 5 4 6",
+      "dtw_to_film": 18.0,
+      "switch_order_spearman": 0.7028683407171432
+    },
+    {
+      "run_id": "0056",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 3 4 5 4 4 3 3",
+      "dtw_to_film": 26.0,
+      "switch_order_spearman": 0.8763688951535802
+    },
+    {
+      "run_id": "0057",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 2 2 3 6 7 7 7 8 8 8 8 8",
+      "dtw_to_film": 14.0,
+      "switch_order_spearman": 0.843530637217056
+    },
+    {
+      "run_id": "0058",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 3 6 7 6 7 7 6 7 6 7",
+      "dtw_to_film": 16.0,
+      "switch_order_spearman": 0.7205663175916907
+    },
+    {
+      "run_id": "0059",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 4 5 5 5 5 6 6 4",
+      "dtw_to_film": 21.0,
+      "switch_order_spearman": 0.8748065638495627
+    },
+    {
+      "run_id": "0060",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 3 4 5 5 5 5 5 4 4 4 4",
+      "dtw_to_film": 28.0,
+      "switch_order_spearman": 0.8842146061813708
+    },
+    {
+      "run_id": "0061",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 1 1 2 2 2 2 2",
+      "dtw_to_film": 32.0,
+      "switch_order_spearman": 0.6585527740981747
+    },
+    {
+      "run_id": "0062",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 2 2 2 4 4 4 4 4 4",
+      "dtw_to_film": 22.0,
+      "switch_order_spearman": 0.553185980680347
+    },
+    {
+      "run_id": "0063",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 5 6 6 5 7 6 7 7",
+      "dtw_to_film": 14.0,
+      "switch_order_spearman": 0.676859209554854
+    },
+    {
+      "run_id": "0064",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 3 3 4 4 4 4 5 5 5",
+      "dtw_to_film": 20.0,
+      "switch_order_spearman": 0.8842146061813708
+    },
+    {
+      "run_id": "0065",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 4 4 5 5 5 6 5 5",
+      "dtw_to_film": 19.0,
+      "switch_order_spearman": 0.7345639722928705
+    },
+    {
+      "run_id": "0066",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 5 7 7 7 7 7 7 7 7",
+      "dtw_to_film": 17.0,
+      "switch_order_spearman": 0.780063118475818
+    },
+    {
+      "run_id": "0067",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 4 5 6 5 6 8 7 6",
+      "dtw_to_film": 14.0,
+      "switch_order_spearman": 0.7148200766175247
+    },
+    {
+      "run_id": "0068",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 3 4 5 7 8 8 8 8 9 8",
+      "dtw_to_film": 13.0,
+      "switch_order_spearman": 0.7674430884497015
+    },
+    {
+      "run_id": "0069",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 3 5 6 6 6 6 6 6 5",
+      "dtw_to_film": 17.0,
+      "switch_order_spearman": 0.7417285341350317
+    },
+    {
+      "run_id": "0070",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 2 2 3 4 7 9 8 8 8 9 8 9",
+      "dtw_to_film": 11.0,
+      "switch_order_spearman": 0.7841777352380307
+    },
+    {
+      "run_id": "0071",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 2 3 3 5 5 5 5 5 4 5 4 4",
+      "dtw_to_film": 27.0,
+      "switch_order_spearman": 0.8027193924025182
+    },
+    {
+      "run_id": "0072",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 5 5 3 4 4 4 2",
+      "dtw_to_film": 27.0,
+      "switch_order_spearman": 0.8469986829948721
+    },
+    {
+      "run_id": "0073",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 1 1 2 3 3 3 3",
+      "dtw_to_film": 27.0,
+      "switch_order_spearman": 0.7341772811620236
+    },
+    {
+      "run_id": "0074",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 4 5 5 5 5 5 5 5",
+      "dtw_to_film": 21.0,
+      "switch_order_spearman": 0.7319002333044904
+    },
+    {
+      "run_id": "0075",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 3 3 3 4 3 3 3 3 3",
+      "dtw_to_film": 30.0,
+      "switch_order_spearman": 0.7708560821121462
+    },
+    {
+      "run_id": "0076",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 5 5 6 6 6 5 6 5",
+      "dtw_to_film": 18.0,
+      "switch_order_spearman": 0.7237740745188964
+    },
+    {
+      "run_id": "0077",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 3 5 3 3 3 3 3 3",
+      "dtw_to_film": 30.0,
+      "switch_order_spearman": 0.7042067109632394
+    },
+    {
+      "run_id": "0078",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 2 2 2 2 2 2 4 4 4 6 5 6",
+      "dtw_to_film": 15.0,
+      "switch_order_spearman": 0.6867154203500804
+    },
+    {
+      "run_id": "0079",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 3 5 5 6 6 5 4 4 3",
+      "dtw_to_film": 25.0,
+      "switch_order_spearman": 0.8027193924025182
+    },
+    {
+      "run_id": "0080",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 3 3 5 6 4 5 5 4 4 4",
+      "dtw_to_film": 27.0,
+      "switch_order_spearman": 0.8650337891702671
+    },
+    {
+      "run_id": "0081",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 2 2 4 3 2 3 3 2 2",
+      "dtw_to_film": 31.0,
+      "switch_order_spearman": 0.553185980680347
+    },
+    {
+      "run_id": "0082",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 3 5 6 7 7 6 6 7 8 7",
+      "dtw_to_film": 14.0,
+      "switch_order_spearman": 0.9034003721843809
+    },
+    {
+      "run_id": "0083",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 3 4 4 4 4 4 4 4 4 3",
+      "dtw_to_film": 24.0,
+      "switch_order_spearman": 0.8424473522574749
+    },
+    {
+      "run_id": "0084",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 4 6 5 5 6 5 5",
+      "dtw_to_film": 18.0,
+      "switch_order_spearman": 0.5877012606793202
+    },
+    {
+      "run_id": "0085",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 1 3 4 4 4 3 3",
+      "dtw_to_film": 25.0,
+      "switch_order_spearman": 0.8424473522574749
+    },
+    {
+      "run_id": "0086",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 3 4 7 7 4 4 4 4",
+      "dtw_to_film": 25.0,
+      "switch_order_spearman": 0.7170651469124503
+    },
+    {
+      "run_id": "0087",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 3 3 5 4 4 4 6 6",
+      "dtw_to_film": 17.0,
+      "switch_order_spearman": 0.6753333968083666
+    },
+    {
+      "run_id": "0088",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 3 6 4 4 4 2 2 2",
+      "dtw_to_film": 31.0,
+      "switch_order_spearman": 0.7166639197625565
+    },
+    {
+      "run_id": "0089",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 3 5 5 4 4 4 4 3",
+      "dtw_to_film": 26.0,
+      "switch_order_spearman": 0.6284340982422029
+    },
+    {
+      "run_id": "0090",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 2 2 3 7 8 8 8 10 10 10 10 10",
+      "dtw_to_film": 11.0,
+      "switch_order_spearman": 0.7016561673507034
+    },
+    {
+      "run_id": "0091",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 2 2 3 4 4 4 4",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.5223287113765362
+    },
+    {
+      "run_id": "0092",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 3 4 5 5 5 5 4 4",
+      "dtw_to_film": 24.0,
+      "switch_order_spearman": 0.6556325651313136
+    },
+    {
+      "run_id": "0093",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 5 5 6 6 6 6 7 6 6",
+      "dtw_to_film": 15.0,
+      "switch_order_spearman": 0.7822772868564701
+    },
+    {
+      "run_id": "0094",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 4 5 4 4 4 2 2 2",
+      "dtw_to_film": 29.0,
+      "switch_order_spearman": 0.8901489323973532
+    },
+    {
+      "run_id": "0095",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 2 3 5 5 5 5 4 4",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.88223649744271
+    },
+    {
+      "run_id": "0096",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 5 6 7 6 6 6 8 8 7",
+      "dtw_to_film": 11.0,
+      "switch_order_spearman": 0.7677570587941691
+    },
+    {
+      "run_id": "0097",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 4 6 5 5 6 5 4 4 4",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.8517547617049341
+    },
+    {
+      "run_id": "0098",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 2 2 3 3 3 3 3",
+      "dtw_to_film": 27.0,
+      "switch_order_spearman": 0.7481173561207963
+    },
+    {
+      "run_id": "0099",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 1 2 4 6 6 6 6 6 6",
+      "dtw_to_film": 15.0,
+      "switch_order_spearman": 0.9143558911843613
+    },
+    {
+      "run_id": "0100",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 4 6 6 4 5 6 5 5",
+      "dtw_to_film": 20.0,
+      "switch_order_spearman": 0.6196905402914037
+    },
+    {
+      "run_id": "0101",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 3 4 5 5 4 5 4 4 4 4",
+      "dtw_to_film": 26.0,
+      "switch_order_spearman": 0.77373109662208
+    },
+    {
+      "run_id": "0102",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 4 6 6 7 6 7 7 7",
+      "dtw_to_film": 13.0,
+      "switch_order_spearman": 0.8337966824563376
+    },
+    {
+      "run_id": "0103",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 4 4 4 4 6 6 6 7",
+      "dtw_to_film": 11.0,
+      "switch_order_spearman": 0.705609977555422
+    },
+    {
+      "run_id": "0104",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 1 2 2 4 4 4 3 3",
+      "dtw_to_film": 25.0,
+      "switch_order_spearman": 0.764325667962922
+    },
+    {
+      "run_id": "0105",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 5 7 7 8 8 9 9 10",
+      "dtw_to_film": 8.0,
+      "switch_order_spearman": 0.652952744252077
+    },
+    {
+      "run_id": "0106",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 4 7 7 7 7 7 7 7 7",
+      "dtw_to_film": 16.0,
+      "switch_order_spearman": 0.8467668530723251
+    },
+    {
+      "run_id": "0107",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 3 3 5 6 6 6 5 6",
+      "dtw_to_film": 18.0,
+      "switch_order_spearman": 0.8138146832325539
+    },
+    {
+      "run_id": "0108",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 3 5 6 5 5 5 5 4 4 4",
+      "dtw_to_film": 26.0,
+      "switch_order_spearman": 0.8689816063980091
+    },
+    {
+      "run_id": "0109",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 2 3 5 5 5 3 3 4",
+      "dtw_to_film": 26.0,
+      "switch_order_spearman": 0.7080590866946741
+    },
+    {
+      "run_id": "0110",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 2 4 4 4 3 3 3 3",
+      "dtw_to_film": 26.0,
+      "switch_order_spearman": 0.8487815428759521
+    },
+    {
+      "run_id": "0111",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 3 4 8 7 8 8 8 8 8 9",
+      "dtw_to_film": 14.0,
+      "switch_order_spearman": 0.8839188832925777
+    },
+    {
+      "run_id": "0112",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 2 2 2 3 4 5 5 5",
+      "dtw_to_film": 19.0,
+      "switch_order_spearman": 0.888211718061061
+    },
+    {
+      "run_id": "0113",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 3 4 5 5 5 5 5 5 5",
+      "dtw_to_film": 22.0,
+      "switch_order_spearman": 0.7303074126279836
+    },
+    {
+      "run_id": "0114",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 1 2 2 3 6 7 6 7 6 6",
+      "dtw_to_film": 16.0,
+      "switch_order_spearman": 0.8174092093531298
+    },
+    {
+      "run_id": "0115",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 3 5 5 5 6 6 6 6 7",
+      "dtw_to_film": 15.0,
+      "switch_order_spearman": 0.7442987752803929
+    },
+    {
+      "run_id": "0116",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 3 5 6 7 7 8 8 8 8 8",
+      "dtw_to_film": 14.0,
+      "switch_order_spearman": 0.956703637897192
+    },
+    {
+      "run_id": "0117",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 1 1 2 3 4 4 4",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.5813013078222742
+    },
+    {
+      "run_id": "0118",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 4 6 6 6 5 6 7 6",
+      "dtw_to_film": 14.0,
+      "switch_order_spearman": 0.7465707992828188
+    },
+    {
+      "run_id": "0119",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 3 3 4 6 5 3 3 3 3 3",
+      "dtw_to_film": 32.0,
+      "switch_order_spearman": 0.9120667892716208
+    },
+    {
+      "run_id": "0120",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 1 2 3 4 4 3 3",
+      "dtw_to_film": 25.0,
+      "switch_order_spearman": 0.4507191299781401
+    },
+    {
+      "run_id": "0121",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 3 3 3 2 2 2 2 2",
+      "dtw_to_film": 35.0,
+      "switch_order_spearman": 0.5390162317392072
+    },
+    {
+      "run_id": "0122",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 6 6 5 6 7 8 7 8",
+      "dtw_to_film": 12.0,
+      "switch_order_spearman": 0.7913524293954084
+    },
+    {
+      "run_id": "0123",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 2 4 5 6 6 6 6 6 6 9 9 10",
+      "dtw_to_film": 4.0,
+      "switch_order_spearman": 0.8193215256642503
+    },
+    {
+      "run_id": "0124",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 1 1 2 4 4 4 4",
+      "dtw_to_film": 22.0,
+      "switch_order_spearman": 0.553185980680347
+    },
+    {
+      "run_id": "0125",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 3 3 6 6 5 5 4 4 5",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.6948305687136147
+    },
+    {
+      "run_id": "0126",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 4 5 5 6 6 5 5 6",
+      "dtw_to_film": 18.0,
+      "switch_order_spearman": 0.7649592426149079
+    },
+    {
+      "run_id": "0127",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 2 4 5 5 5 5 6 5 4",
+      "dtw_to_film": 21.0,
+      "switch_order_spearman": 0.9120667892716208
+    },
+    {
+      "run_id": "0128",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 3 6 8 9 9 8 8 8 8 8",
+      "dtw_to_film": 12.0,
+      "switch_order_spearman": 0.8705092290257037
+    },
+    {
+      "run_id": "0129",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 3 3 7 7 7 7 7 6 7 7",
+      "dtw_to_film": 18.0,
+      "switch_order_spearman": 0.7932567506182558
+    },
+    {
+      "run_id": "0130",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 3 4 6 7 7 6 6 7 8 7",
+      "dtw_to_film": 13.0,
+      "switch_order_spearman": 0.773991854706446
+    },
+    {
+      "run_id": "0131",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 3 4 4 5 4 4 4 4 4",
+      "dtw_to_film": 24.0,
+      "switch_order_spearman": 0.7259659070885081
+    },
+    {
+      "run_id": "0132",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 2 3 5 4 3 3 4 4",
+      "dtw_to_film": 26.0,
+      "switch_order_spearman": 0.8584991925787805
+    },
+    {
+      "run_id": "0133",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 5 5 5 5 5 5 5 5",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.8703678450107453
+    },
+    {
+      "run_id": "0134",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 7 6 6 6 5 7 7 7",
+      "dtw_to_film": 14.0,
+      "switch_order_spearman": 0.9148645071988846
+    },
+    {
+      "run_id": "0135",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 3 6 7 7 7 6 7 6 6",
+      "dtw_to_film": 17.0,
+      "switch_order_spearman": 0.8109948866419071
+    },
+    {
+      "run_id": "0136",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 2 4 4 4 4 3 3 3",
+      "dtw_to_film": 25.0,
+      "switch_order_spearman": 0.8487815428759521
+    },
+    {
+      "run_id": "0137",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 4 5 5 5 4 4 4",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.7319002333044904
+    },
+    {
+      "run_id": "0138",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 2 2 4 4 4 4 4",
+      "dtw_to_film": 22.0,
+      "switch_order_spearman": 0.8297789710205203
+    },
+    {
+      "run_id": "0139",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 1 1 3 5 5 5 5",
+      "dtw_to_film": 20.0,
+      "switch_order_spearman": 0.6760127050491834
+    },
+    {
+      "run_id": "0140",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 6 6 5 5 5 5 5 5",
+      "dtw_to_film": 21.0,
+      "switch_order_spearman": 0.5694959165293422
+    },
+    {
+      "run_id": "0141",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 2 2 3 4 6 6 5 6 6 4 7 7",
+      "dtw_to_film": 15.0,
+      "switch_order_spearman": 0.6094281659721316
+    },
+    {
+      "run_id": "0142",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 4 5 8 8 8 7 7 7 7",
+      "dtw_to_film": 17.0,
+      "switch_order_spearman": 0.774627402935992
+    },
+    {
+      "run_id": "0143",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 1 2 3 4 4 2 3",
+      "dtw_to_film": 26.0,
+      "switch_order_spearman": 0.846677991828095
+    },
+    {
+      "run_id": "0144",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 5 7 7 6 6 6 5",
+      "dtw_to_film": 18.0,
+      "switch_order_spearman": 0.8300909194231982
+    },
+    {
+      "run_id": "0145",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 1 2 3 6 4 4 3",
+      "dtw_to_film": 22.0,
+      "switch_order_spearman": 0.7504394351590663
+    },
+    {
+      "run_id": "0146",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 3 4 3 3 3 3 4 4",
+      "dtw_to_film": 27.0,
+      "switch_order_spearman": 0.7303074126279836
+    },
+    {
+      "run_id": "0147",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 1 2 3 3 4 4 4 5 5",
+      "dtw_to_film": 21.0,
+      "switch_order_spearman": 0.7303074126279836
+    },
+    {
+      "run_id": "0148",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 6 6 7 7 7 7 7 8",
+      "dtw_to_film": 14.0,
+      "switch_order_spearman": 0.8868955047336486
+    },
+    {
+      "run_id": "0149",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 3 6 6 6 6 6 6 6",
+      "dtw_to_film": 15.0,
+      "switch_order_spearman": 0.817102836759491
+    },
+    {
+      "run_id": "0150",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 5 6 6 7 7 7 8 6",
+      "dtw_to_film": 15.0,
+      "switch_order_spearman": 0.7148200766175247
+    },
+    {
+      "run_id": "0151",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 3 5 4 3 3 3 3",
+      "dtw_to_film": 28.0,
+      "switch_order_spearman": 0.88223649744271
+    },
+    {
+      "run_id": "0152",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 3 4 6 5 5 5 4 3 3",
+      "dtw_to_film": 26.0,
+      "switch_order_spearman": 0.7644925812184599
+    },
+    {
+      "run_id": "0153",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 3 3 4 5 6 5 4 4 4",
+      "dtw_to_film": 24.0,
+      "switch_order_spearman": 0.8841272553112641
+    },
+    {
+      "run_id": "0154",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 5 5 5 5 5 5 4 5",
+      "dtw_to_film": 24.0,
+      "switch_order_spearman": 0.7932533618317339
+    },
+    {
+      "run_id": "0155",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 4 5 7 6 6 6 6 6 6",
+      "dtw_to_film": 16.0,
+      "switch_order_spearman": 0.8769460817660075
+    },
+    {
+      "run_id": "0156",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 1 1 3 3 5 4 4 4 3 3",
+      "dtw_to_film": 28.0,
+      "switch_order_spearman": 0.7042067109632394
+    },
+    {
+      "run_id": "0157",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 7 7 7 7 7 7 7",
+      "dtw_to_film": 17.0,
+      "switch_order_spearman": 0.7099753803128716
+    },
+    {
+      "run_id": "0158",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 1 2 2 2 4 4 4",
+      "dtw_to_film": 22.0,
+      "switch_order_spearman": 0.5617828817796628
+    },
+    {
+      "run_id": "0159",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 3 7 9 9 8 9 10 10 10 10",
+      "dtw_to_film": 8.0,
+      "switch_order_spearman": 0.7577163250514041
+    },
+    {
+      "run_id": "0160",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 2 4 6 5 7 6 5 5",
+      "dtw_to_film": 18.0,
+      "switch_order_spearman": 0.7369294804756366
+    },
+    {
+      "run_id": "0161",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 3 7 7 6 6 6 6 6",
+      "dtw_to_film": 17.0,
+      "switch_order_spearman": 0.4992246123455486
+    },
+    {
+      "run_id": "0162",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 1 3 3 3 3 3 3",
+      "dtw_to_film": 28.0,
+      "switch_order_spearman": 0.7433898269996028
+    },
+    {
+      "run_id": "0163",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 2 6 8 8 9 9 9 9",
+      "dtw_to_film": 9.0,
+      "switch_order_spearman": 0.8019030157154284
+    },
+    {
+      "run_id": "0164",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 3 5 8 8 8 8 8 8 8",
+      "dtw_to_film": 14.0,
+      "switch_order_spearman": 0.8364521252360477
+    },
+    {
+      "run_id": "0165",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 6 4 5 4 4 3 3 3",
+      "dtw_to_film": 29.0,
+      "switch_order_spearman": 0.6879552621705074
+    },
+    {
+      "run_id": "0166",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 2 4 5 6 6 6 6",
+      "dtw_to_film": 15.0,
+      "switch_order_spearman": 0.7061658805805172
+    },
+    {
+      "run_id": "0167",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 4 5 6 5 6 6 5 4",
+      "dtw_to_film": 20.0,
+      "switch_order_spearman": 0.7897821677950695
+    },
+    {
+      "run_id": "0168",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 3 5 5 5 4 5 3",
+      "dtw_to_film": 24.0,
+      "switch_order_spearman": 0.8027193924025182
+    },
+    {
+      "run_id": "0169",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 4 7 6 7 7 8 7 8",
+      "dtw_to_film": 12.0,
+      "switch_order_spearman": 0.6618747857054937
+    },
+    {
+      "run_id": "0170",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 5 5 4 4 4 3 3 3",
+      "dtw_to_film": 28.0,
+      "switch_order_spearman": 0.7118454989229878
+    },
+    {
+      "run_id": "0171",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 1 1 2 3 5 5 5",
+      "dtw_to_film": 19.0,
+      "switch_order_spearman": 0.6211261439394864
+    },
+    {
+      "run_id": "0172",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 4 5 6 6 6 6 6 6 6",
+      "dtw_to_film": 15.0,
+      "switch_order_spearman": 0.6342240482425557
+    },
+    {
+      "run_id": "0173",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 3 4 5 6 6 6 6 5 5 5",
+      "dtw_to_film": 19.0,
+      "switch_order_spearman": 0.759442709615281
+    },
+    {
+      "run_id": "0174",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 4 4 4 4 4 3 4",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.7239877983498473
+    },
+    {
+      "run_id": "0175",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 4 4 4 4 3 3 2",
+      "dtw_to_film": 26.0,
+      "switch_order_spearman": 0.6943161672699355
+    },
+    {
+      "run_id": "0176",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 5 6 6 6 6 4 6 6",
+      "dtw_to_film": 18.0,
+      "switch_order_spearman": 0.8285414524430399
+    },
+    {
+      "run_id": "0177",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 3 3 4 4 3 4 4 5 4",
+      "dtw_to_film": 22.0,
+      "switch_order_spearman": 0.7303074126279836
+    },
+    {
+      "run_id": "0178",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 3 5 5 5 5 5 5 5 5",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.6211261439394864
+    },
+    {
+      "run_id": "0179",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 3 4 5 5 5 5 4 4",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.660728933840752
+    },
+    {
+      "run_id": "0180",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 3 5 6 6 7 5 6 6 6",
+      "dtw_to_film": 18.0,
+      "switch_order_spearman": 0.6601451156219997
+    },
+    {
+      "run_id": "0181",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 3 5 5 5 5 5 5 5",
+      "dtw_to_film": 22.0,
+      "switch_order_spearman": 0.8782217839788512
+    },
+    {
+      "run_id": "0182",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 2 5 4 4 4 4 4 3",
+      "dtw_to_film": 24.0,
+      "switch_order_spearman": 0.6809885176117442
+    },
+    {
+      "run_id": "0183",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 3 2 3 4 4 2 2 2",
+      "dtw_to_film": 30.0,
+      "switch_order_spearman": 0.671424205558589
+    },
+    {
+      "run_id": "0184",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 2 3 5 7 6 5 5 5",
+      "dtw_to_film": 20.0,
+      "switch_order_spearman": 0.6540249139221275
+    },
+    {
+      "run_id": "0185",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 2 4 6 7 7 7 7 7",
+      "dtw_to_film": 13.0,
+      "switch_order_spearman": 0.6890290642447201
+    },
+    {
+      "run_id": "0186",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 4 7 7 8 7 6 7 8",
+      "dtw_to_film": 14.0,
+      "switch_order_spearman": 0.8489263555787856
+    },
+    {
+      "run_id": "0187",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 4 5 5 5 5 5 4 4 4",
+      "dtw_to_film": 25.0,
+      "switch_order_spearman": 0.7250979417220861
+    },
+    {
+      "run_id": "0188",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 2 6 6 5 4 4 3 2",
+      "dtw_to_film": 28.0,
+      "switch_order_spearman": 0.640173164752892
+    },
+    {
+      "run_id": "0189",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 7 7 8 9 9 9 9 10 10",
+      "dtw_to_film": 8.0,
+      "switch_order_spearman": 0.9212610109376653
+    },
+    {
+      "run_id": "0190",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 1 3 4 4 4 4 4",
+      "dtw_to_film": 23.0,
+      "switch_order_spearman": 0.8424473522574749
+    },
+    {
+      "run_id": "0191",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 3 6 7 6 7 7 8 9",
+      "dtw_to_film": 10.0,
+      "switch_order_spearman": 0.7684033927651854
+    },
+    {
+      "run_id": "0192",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 2 4 4 2 2 2 2 2 2",
+      "dtw_to_film": 34.0,
+      "switch_order_spearman": 0.553185980680347
+    },
+    {
+      "run_id": "0193",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 1 1 1 1 2 3 3 2",
+      "dtw_to_film": 28.0,
+      "switch_order_spearman": 0.7481173561207963
+    },
+    {
+      "run_id": "0194",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 2 3 5 4 3 3 3 2",
+      "dtw_to_film": 29.0,
+      "switch_order_spearman": 0.7004862622380466
+    },
+    {
+      "run_id": "0195",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 2 3 5 6 5 6 6 6 4",
+      "dtw_to_film": 19.0,
+      "switch_order_spearman": 0.6399178279567016
+    },
+    {
+      "run_id": "0196",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 5 7 6 6 7 7 8 7 6",
+      "dtw_to_film": 15.0,
+      "switch_order_spearman": 0.9019135959066948
+    },
+    {
+      "run_id": "0197",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 3 5 6 6 6 5 5 5 5",
+      "dtw_to_film": 20.0,
+      "switch_order_spearman": 0.7903568678101202
+    },
+    {
+      "run_id": "0198",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 3 5 6 6 6 7 6 8 9",
+      "dtw_to_film": 9.0,
+      "switch_order_spearman": 0.8640443163664473
+    },
+    {
+      "run_id": "0199",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 2 2 5 5 5 4 4 4 4 4 4",
+      "dtw_to_film": 25.0,
+      "switch_order_spearman": 0.8801079672058213
+    }
+  ]
+}

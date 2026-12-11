@@ -135,11 +135,18 @@ def cmd_batch(args: argparse.Namespace) -> int:
 def _write_aggregate(analyses: list, stem: Path, *, title: str) -> None:
     agg = aggregate(analyses)
     stem.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
-        "aggregate": agg.model_dump(mode="json"),
-        "film": film_reference(),
-        "runs": [a.model_dump(mode="json") for a in analyses],
-    }
+    # One compact line per run; the full per-run analysis is recomputed by `analyze`.
+    runs = [
+        {
+            "run_id": a.run_id,
+            "verdict": a.verdict.value,
+            "not_guilty_trajectory": " ".join(map(str, a.not_guilty_trajectory)),
+            "dtw_to_film": a.dtw_to_film,
+            "switch_order_spearman": a.switch_order_spearman,
+        }
+        for a in analyses
+    ]
+    payload = {"aggregate": agg.model_dump(mode="json"), "film": film_reference(), "runs": runs}
     stem.with_suffix(".json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     markdown = aggregate_markdown(agg, title=title)
     stem.with_suffix(".md").write_text(markdown + "\n", encoding="utf-8")
