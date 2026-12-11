@@ -1,0 +1,51 @@
+[project]
+name = "jury-sim"
+version = "0.1.0"
+description = "Twelve LLM jurors deliberate a murder trial: a computational reproduction of the jury dynamics of the 1957 film 12 Angry Men"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Yani Mohellebi" }]
+keywords = ["llm", "multi-agent", "simulation", "opinion-dynamics", "litellm"]
+
+# The core (orchestrator, offline baseline, replay, analysis) needs no LLM SDK.
+dependencies = [
+    "pydantic>=2.7",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "networkx>=3.2",
+]
+
+[project.optional-dependencies]
+# Real LLM jurors (OpenAI, Anthropic, Gemini, Mistral, Ollama, vLLM… via LiteLLM).
+llm = ["litellm>=1.40"]
+# Figures for the README.
+plot = ["matplotlib>=3.8"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[project.scripts]
+jury-sim = "jury_sim.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jury_sim"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "C4", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
