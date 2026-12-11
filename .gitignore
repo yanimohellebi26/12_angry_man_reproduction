@@ -1,0 +1,41 @@
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+
+# --- Environnements virtuels ----------------------------------------------
+.venv/
+venv/
+env/
+.python-version
+
+# --- Secrets : ne jamais committer les vraies clés ------------------------
+.env
+.env.*
+!.env.example
+
+# --- Outils de test et de lint --------------------------------------------
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# --- Données générées par les simulations ---------------------------------
+# Les runs bruts sont regénérables ; seuls les exemples de runs/examples/ et
+# les résultats agrégés de results/ sont versionnés.
+runs/*
+!runs/examples/
+*.jsonl
+
+# --- Éditeurs et système ---------------------------------------------------
+.idea/
+.vscode/
+*.swp
+.DS_Store
