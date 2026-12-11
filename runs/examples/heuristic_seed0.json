@@ -1,0 +1,1131 @@
+{
+  "schema_version": 1,
+  "run_id": "0c96a24bc58b",
+  "created_at": "2026-12-11T02:46:15+00:00",
+  "config": {
+    "backend": "heuristic",
+    "deliberation_rounds": 3,
+    "vote_mode": "public",
+    "stop_on_unanimity": true,
+    "jurors": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "models": {},
+    "temperature": 0.7,
+    "max_tokens": 400,
+    "context_rounds": 2,
+    "seed": 0
+  },
+  "rounds": [
+    {
+      "round_num": 0,
+      "turns": [
+        {
+          "juror_id": 1,
+          "response": {
+            "statement": "He bought that knife the same evening and it ended up in his father's chest.",
+            "vote": "guilty",
+            "conviction": 5,
+            "addressed_to": [],
+            "arguments": [
+              "knife_purchase"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He bought that knife the same evening and it ended up in his father's chest.\", \"vote\": \"guilty\", \"conviction\": 5, \"addressed_to\": [], \"arguments\": [\"knife_purchase\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 2,
+          "response": {
+            "statement": "His alibi is a joke: he can't even name the film he says he saw.",
+            "vote": "guilty",
+            "conviction": 4,
+            "addressed_to": [],
+            "arguments": [
+              "weak_alibi"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"His alibi is a joke: he can't even name the film he says he saw.\", \"vote\": \"guilty\", \"conviction\": 4, \"addressed_to\": [], \"arguments\": [\"weak_alibi\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 3,
+          "response": {
+            "statement": "His alibi is a joke: he can't even name the film he says he saw.",
+            "vote": "guilty",
+            "conviction": 10,
+            "addressed_to": [],
+            "arguments": [
+              "weak_alibi"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"His alibi is a joke: he can't even name the film he says he saw.\", \"vote\": \"guilty\", \"conviction\": 10, \"addressed_to\": [], \"arguments\": [\"weak_alibi\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 4,
+          "response": {
+            "statement": "A woman saw him do it with her own eyes.",
+            "vote": "guilty",
+            "conviction": 8,
+            "addressed_to": [],
+            "arguments": [
+              "woman_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"A woman saw him do it with her own eyes.\", \"vote\": \"guilty\", \"conviction\": 8, \"addressed_to\": [], \"arguments\": [\"woman_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 5,
+          "response": {
+            "statement": "He bought that knife the same evening and it ended up in his father's chest.",
+            "vote": "guilty",
+            "conviction": 4,
+            "addressed_to": [],
+            "arguments": [
+              "knife_purchase"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He bought that knife the same evening and it ended up in his father's chest.\", \"vote\": \"guilty\", \"conviction\": 4, \"addressed_to\": [], \"arguments\": [\"knife_purchase\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 6,
+          "response": {
+            "statement": "The old man heard him threaten his father and saw him run away.",
+            "vote": "guilty",
+            "conviction": 6,
+            "addressed_to": [],
+            "arguments": [
+              "old_man_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"The old man heard him threaten his father and saw him run away.\", \"vote\": \"guilty\", \"conviction\": 6, \"addressed_to\": [], \"arguments\": [\"old_man_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 7,
+          "response": {
+            "statement": "His alibi is a joke: he can't even name the film he says he saw.",
+            "vote": "guilty",
+            "conviction": 6,
+            "addressed_to": [],
+            "arguments": [
+              "weak_alibi"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"His alibi is a joke: he can't even name the film he says he saw.\", \"vote\": \"guilty\", \"conviction\": 6, \"addressed_to\": [], \"arguments\": [\"weak_alibi\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 8,
+          "response": {
+            "statement": "I keep going over it and something doesn't fit. I vote not guilty for now.",
+            "vote": "not_guilty",
+            "conviction": 2,
+            "addressed_to": [],
+            "arguments": []
+          },
+          "attempts": [
+            "{\"statement\": \"I keep going over it and something doesn't fit. I vote not guilty for now.\", \"vote\": \"not_guilty\", \"conviction\": 2, \"addressed_to\": [], \"arguments\": []}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 9,
+          "response": {
+            "statement": "The old man heard him threaten his father and saw him run away.",
+            "vote": "guilty",
+            "conviction": 4,
+            "addressed_to": [],
+            "arguments": [
+              "old_man_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"The old man heard him threaten his father and saw him run away.\", \"vote\": \"guilty\", \"conviction\": 4, \"addressed_to\": [], \"arguments\": [\"old_man_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 10,
+          "response": {
+            "statement": "He has a record, knife fights included. Look at the facts.",
+            "vote": "guilty",
+            "conviction": 8,
+            "addressed_to": [],
+            "arguments": [
+              "record"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He has a record, knife fights included. Look at the facts.\", \"vote\": \"guilty\", \"conviction\": 8, \"addressed_to\": [], \"arguments\": [\"record\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 11,
+          "response": {
+            "statement": "His alibi is a joke: he can't even name the film he says he saw.",
+            "vote": "guilty",
+            "conviction": 8,
+            "addressed_to": [],
+            "arguments": [
+              "weak_alibi"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"His alibi is a joke: he can't even name the film he says he saw.\", \"vote\": \"guilty\", \"conviction\": 8, \"addressed_to\": [], \"arguments\": [\"weak_alibi\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 12,
+          "response": {
+            "statement": "A woman saw him do it with her own eyes.",
+            "vote": "guilty",
+            "conviction": 3,
+            "addressed_to": [],
+            "arguments": [
+              "woman_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"A woman saw him do it with her own eyes.\", \"vote\": \"guilty\", \"conviction\": 3, \"addressed_to\": [], \"arguments\": [\"woman_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "round_num": 1,
+      "turns": [
+        {
+          "juror_id": 1,
+          "response": {
+            "statement": "His alibi is a joke: he can't even name the film he says he saw.",
+            "vote": "guilty",
+            "conviction": 7,
+            "addressed_to": [
+              9
+            ],
+            "arguments": [
+              "weak_alibi"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"His alibi is a joke: he can't even name the film he says he saw.\", \"vote\": \"guilty\", \"conviction\": 7, \"addressed_to\": [9], \"arguments\": [\"weak_alibi\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 2,
+          "response": {
+            "statement": "He bought that knife the same evening and it ended up in his father's chest.",
+            "vote": "guilty",
+            "conviction": 5,
+            "addressed_to": [
+              8
+            ],
+            "arguments": [
+              "knife_purchase"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He bought that knife the same evening and it ended up in his father's chest.\", \"vote\": \"guilty\", \"conviction\": 5, \"addressed_to\": [8], \"arguments\": [\"knife_purchase\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 3,
+          "response": {
+            "statement": "A woman saw him do it with her own eyes.",
+            "vote": "guilty",
+            "conviction": 10,
+            "addressed_to": [
+              12
+            ],
+            "arguments": [
+              "woman_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"A woman saw him do it with her own eyes.\", \"vote\": \"guilty\", \"conviction\": 10, \"addressed_to\": [12], \"arguments\": [\"woman_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 4,
+          "response": {
+            "statement": "The old man heard him threaten his father and saw him run away.",
+            "vote": "guilty",
+            "conviction": 8,
+            "addressed_to": [
+              2
+            ],
+            "arguments": [
+              "old_man_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"The old man heard him threaten his father and saw him run away.\", \"vote\": \"guilty\", \"conviction\": 8, \"addressed_to\": [2], \"arguments\": [\"old_man_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 5,
+          "response": {
+            "statement": "He bought that knife the same evening and it ended up in his father's chest.",
+            "vote": "guilty",
+            "conviction": 5,
+            "addressed_to": [
+              8
+            ],
+            "arguments": [
+              "knife_purchase"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He bought that knife the same evening and it ended up in his father's chest.\", \"vote\": \"guilty\", \"conviction\": 5, \"addressed_to\": [8], \"arguments\": [\"knife_purchase\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 6,
+          "response": {
+            "statement": "A woman saw him do it with her own eyes.",
+            "vote": "guilty",
+            "conviction": 7,
+            "addressed_to": [
+              10
+            ],
+            "arguments": [
+              "woman_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"A woman saw him do it with her own eyes.\", \"vote\": \"guilty\", \"conviction\": 7, \"addressed_to\": [10], \"arguments\": [\"woman_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 7,
+          "response": {
+            "statement": "His alibi is a joke: he can't even name the film he says he saw.",
+            "vote": "guilty",
+            "conviction": 8,
+            "addressed_to": [
+              6
+            ],
+            "arguments": [
+              "weak_alibi"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"His alibi is a joke: he can't even name the film he says he saw.\", \"vote\": \"guilty\", \"conviction\": 8, \"addressed_to\": [6], \"arguments\": [\"weak_alibi\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 8,
+          "response": {
+            "statement": "Maybe he did it, but I have a doubt. The wound goes downward, but anyone who has handled a switchblade uses it underhand. And the boy is shorter than his father was.",
+            "vote": "not_guilty",
+            "conviction": 2,
+            "addressed_to": [
+              10
+            ],
+            "arguments": [
+              "wound_angle"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"Maybe he did it, but I have a doubt. The wound goes downward, but anyone who has handled a switchblade uses it underhand. And the boy is shorter than his father was.\", \"vote\": \"not_guilty\", \"conviction\": 2, \"addressed_to\": [10], \"arguments\": [\"wound_angle\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 9,
+          "response": {
+            "statement": "The old man heard him threaten his father and saw him run away.",
+            "vote": "guilty",
+            "conviction": 4,
+            "addressed_to": [
+              8
+            ],
+            "arguments": [
+              "old_man_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"The old man heard him threaten his father and saw him run away.\", \"vote\": \"guilty\", \"conviction\": 4, \"addressed_to\": [8], \"arguments\": [\"old_man_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 10,
+          "response": {
+            "statement": "The old man heard him threaten his father and saw him run away.",
+            "vote": "guilty",
+            "conviction": 9,
+            "addressed_to": [
+              6
+            ],
+            "arguments": [
+              "old_man_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"The old man heard him threaten his father and saw him run away.\", \"vote\": \"guilty\", \"conviction\": 9, \"addressed_to\": [6], \"arguments\": [\"old_man_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 11,
+          "response": {
+            "statement": "His alibi is a joke: he can't even name the film he says he saw.",
+            "vote": "guilty",
+            "conviction": 7,
+            "addressed_to": [
+              2
+            ],
+            "arguments": [
+              "weak_alibi"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"His alibi is a joke: he can't even name the film he says he saw.\", \"vote\": \"guilty\", \"conviction\": 7, \"addressed_to\": [2], \"arguments\": [\"weak_alibi\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 12,
+          "response": {
+            "statement": "He bought that knife the same evening and it ended up in his father's chest.",
+            "vote": "guilty",
+            "conviction": 4,
+            "addressed_to": [
+              11
+            ],
+            "arguments": [
+              "knife_purchase"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He bought that knife the same evening and it ended up in his father's chest.\", \"vote\": \"guilty\", \"conviction\": 4, \"addressed_to\": [11], \"arguments\": [\"knife_purchase\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "round_num": 2,
+      "turns": [
+        {
+          "juror_id": 1,
+          "response": {
+            "statement": "A woman saw him do it with her own eyes.",
+            "vote": "guilty",
+            "conviction": 6,
+            "addressed_to": [
+              2
+            ],
+            "arguments": [
+              "woman_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"A woman saw him do it with her own eyes.\", \"vote\": \"guilty\", \"conviction\": 6, \"addressed_to\": [2], \"arguments\": [\"woman_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 2,
+          "response": {
+            "statement": "His alibi is a joke: he can't even name the film he says he saw.",
+            "vote": "guilty",
+            "conviction": 6,
+            "addressed_to": [
+              4
+            ],
+            "arguments": [
+              "weak_alibi"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"His alibi is a joke: he can't even name the film he says he saw.\", \"vote\": \"guilty\", \"conviction\": 6, \"addressed_to\": [4], \"arguments\": [\"weak_alibi\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 3,
+          "response": {
+            "statement": "He bought that knife the same evening and it ended up in his father's chest.",
+            "vote": "guilty",
+            "conviction": 10,
+            "addressed_to": [
+              4
+            ],
+            "arguments": [
+              "knife_purchase"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He bought that knife the same evening and it ended up in his father's chest.\", \"vote\": \"guilty\", \"conviction\": 10, \"addressed_to\": [4], \"arguments\": [\"knife_purchase\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 4,
+          "response": {
+            "statement": "The old man heard him threaten his father and saw him run away.",
+            "vote": "guilty",
+            "conviction": 5,
+            "addressed_to": [
+              1
+            ],
+            "arguments": [
+              "old_man_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"The old man heard him threaten his father and saw him run away.\", \"vote\": \"guilty\", \"conviction\": 5, \"addressed_to\": [1], \"arguments\": [\"old_man_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 5,
+          "response": {
+            "statement": "He has a record, knife fights included. Look at the facts.",
+            "vote": "guilty",
+            "conviction": 5,
+            "addressed_to": [
+              8
+            ],
+            "arguments": [
+              "record"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He has a record, knife fights included. Look at the facts.\", \"vote\": \"guilty\", \"conviction\": 5, \"addressed_to\": [8], \"arguments\": [\"record\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 6,
+          "response": {
+            "statement": "A woman saw him do it with her own eyes.",
+            "vote": "guilty",
+            "conviction": 7,
+            "addressed_to": [
+              2
+            ],
+            "arguments": [
+              "woman_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"A woman saw him do it with her own eyes.\", \"vote\": \"guilty\", \"conviction\": 7, \"addressed_to\": [2], \"arguments\": [\"woman_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 7,
+          "response": {
+            "statement": "The old man heard him threaten his father and saw him run away.",
+            "vote": "guilty",
+            "conviction": 8,
+            "addressed_to": [
+              2
+            ],
+            "arguments": [
+              "old_man_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"The old man heard him threaten his father and saw him run away.\", \"vote\": \"guilty\", \"conviction\": 8, \"addressed_to\": [2], \"arguments\": [\"old_man_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 8,
+          "response": {
+            "statement": "I keep going over it and something doesn't fit. The shopkeeper said that knife was one of a kind, but nobody proved it. I'd bet you can find an identical knife in any pawnshop near that street.",
+            "vote": "not_guilty",
+            "conviction": 2,
+            "addressed_to": [
+              7
+            ],
+            "arguments": [
+              "knife"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"I keep going over it and something doesn't fit. The shopkeeper said that knife was one of a kind, but nobody proved it. I'd bet you can find an identical knife in any pawnshop near that street.\", \"vote\": \"not_guilty\", \"conviction\": 2, \"addressed_to\": [7], \"arguments\": [\"knife\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 9,
+          "response": {
+            "statement": "He bought that knife the same evening and it ended up in his father's chest.",
+            "vote": "guilty",
+            "conviction": 2,
+            "addressed_to": [
+              3
+            ],
+            "arguments": [
+              "knife_purchase"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He bought that knife the same evening and it ended up in his father's chest.\", \"vote\": \"guilty\", \"conviction\": 2, \"addressed_to\": [3], \"arguments\": [\"knife_purchase\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 10,
+          "response": {
+            "statement": "He bought that knife the same evening and it ended up in his father's chest.",
+            "vote": "guilty",
+            "conviction": 10,
+            "addressed_to": [
+              9
+            ],
+            "arguments": [
+              "knife_purchase"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He bought that knife the same evening and it ended up in his father's chest.\", \"vote\": \"guilty\", \"conviction\": 10, \"addressed_to\": [9], \"arguments\": [\"knife_purchase\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 11,
+          "response": {
+            "statement": "A woman saw him do it with her own eyes.",
+            "vote": "guilty",
+            "conviction": 6,
+            "addressed_to": [
+              9
+            ],
+            "arguments": [
+              "woman_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"A woman saw him do it with her own eyes.\", \"vote\": \"guilty\", \"conviction\": 6, \"addressed_to\": [9], \"arguments\": [\"woman_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 12,
+          "response": {
+            "statement": "The old man heard him threaten his father and saw him run away.",
+            "vote": "guilty",
+            "conviction": 6,
+            "addressed_to": [
+              6
+            ],
+            "arguments": [
+              "old_man_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"The old man heard him threaten his father and saw him run away.\", \"vote\": \"guilty\", \"conviction\": 6, \"addressed_to\": [6], \"arguments\": [\"old_man_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "round_num": 3,
+      "turns": [
+        {
+          "juror_id": 1,
+          "response": {
+            "statement": "He bought that knife the same evening and it ended up in his father's chest.",
+            "vote": "guilty",
+            "conviction": 8,
+            "addressed_to": [
+              2
+            ],
+            "arguments": [
+              "knife_purchase"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He bought that knife the same evening and it ended up in his father's chest.\", \"vote\": \"guilty\", \"conviction\": 8, \"addressed_to\": [2], \"arguments\": [\"knife_purchase\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 2,
+          "response": {
+            "statement": "He has a record, knife fights included. Look at the facts.",
+            "vote": "guilty",
+            "conviction": 5,
+            "addressed_to": [
+              3
+            ],
+            "arguments": [
+              "record"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He has a record, knife fights included. Look at the facts.\", \"vote\": \"guilty\", \"conviction\": 5, \"addressed_to\": [3], \"arguments\": [\"record\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 3,
+          "response": {
+            "statement": "He has a record, knife fights included. Look at the facts.",
+            "vote": "guilty",
+            "conviction": 10,
+            "addressed_to": [
+              4
+            ],
+            "arguments": [
+              "record"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He has a record, knife fights included. Look at the facts.\", \"vote\": \"guilty\", \"conviction\": 10, \"addressed_to\": [4], \"arguments\": [\"record\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 4,
+          "response": {
+            "statement": "A woman saw him do it with her own eyes.",
+            "vote": "guilty",
+            "conviction": 4,
+            "addressed_to": [
+              9
+            ],
+            "arguments": [
+              "woman_testimony"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"A woman saw him do it with her own eyes.\", \"vote\": \"guilty\", \"conviction\": 4, \"addressed_to\": [9], \"arguments\": [\"woman_testimony\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 5,
+          "response": {
+            "statement": "His alibi is a joke: he can't even name the film he says he saw.",
+            "vote": "guilty",
+            "conviction": 5,
+            "addressed_to": [
+              11
+            ],
+            "arguments": [
+              "weak_alibi"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"His alibi is a joke: he can't even name the film he says he saw.\", \"vote\": \"guilty\", \"conviction\": 5, \"addressed_to\": [11], \"arguments\": [\"weak_alibi\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 6,
+          "response": {
+            "statement": "He bought that knife the same evening and it ended up in his father's chest.",
+            "vote": "guilty",
+            "conviction": 6,
+            "addressed_to": [
+              1
+            ],
+            "arguments": [
+              "knife_purchase"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He bought that knife the same evening and it ended up in his father's chest.\", \"vote\": \"guilty\", \"conviction\": 6, \"addressed_to\": [1], \"arguments\": [\"knife_purchase\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 7,
+          "response": {
+            "statement": "He bought that knife the same evening and it ended up in his father's chest.",
+            "vote": "guilty",
+            "conviction": 10,
+            "addressed_to": [
+              12
+            ],
+            "arguments": [
+              "knife_purchase"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He bought that knife the same evening and it ended up in his father's chest.\", \"vote\": \"guilty\", \"conviction\": 10, \"addressed_to\": [12], \"arguments\": [\"knife_purchase\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 8,
+          "response": {
+            "statement": "I keep going over it and something doesn't fit. That woman kept rubbing her nose, as people who wear glasses do. Nobody sleeps with glasses on, so what did she really see from her bed?",
+            "vote": "not_guilty",
+            "conviction": 4,
+            "addressed_to": [
+              7
+            ],
+            "arguments": [
+              "eyesight"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"I keep going over it and something doesn't fit. That woman kept rubbing her nose, as people who wear glasses do. Nobody sleeps with glasses on, so what did she really see from her bed?\", \"vote\": \"not_guilty\", \"conviction\": 4, \"addressed_to\": [7], \"arguments\": [\"eyesight\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 9,
+          "response": {
+            "statement": "I keep going over it and something doesn't fit. That woman kept rubbing her nose, as people who wear glasses do. Nobody sleeps with glasses on, so what did she really see from her bed?",
+            "vote": "not_guilty",
+            "conviction": 1,
+            "addressed_to": [
+              4
+            ],
+            "arguments": [
+              "eyesight"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"I keep going over it and something doesn't fit. That woman kept rubbing her nose, as people who wear glasses do. Nobody sleeps with glasses on, so what did she really see from her bed?\", \"vote\": \"not_guilty\", \"conviction\": 1, \"addressed_to\": [4], \"arguments\": [\"eyesight\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": true,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 10,
+          "response": {
+            "statement": "He has a record, knife fights included. Look at the facts.",
+            "vote": "guilty",
+            "conviction": 9,
+            "addressed_to": [
+              8
+            ],
+            "arguments": [
+              "record"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He has a record, knife fights included. Look at the facts.\", \"vote\": \"guilty\", \"conviction\": 9, \"addressed_to\": [8], \"arguments\": [\"record\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 11,
+          "response": {
+            "statement": "He bought that knife the same evening and it ended up in his father's chest.",
+            "vote": "guilty",
+            "conviction": 5,
+            "addressed_to": [
+              7
+            ],
+            "arguments": [
+              "knife_purchase"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He bought that knife the same evening and it ended up in his father's chest.\", \"vote\": \"guilty\", \"conviction\": 5, \"addressed_to\": [7], \"arguments\": [\"knife_purchase\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "juror_id": 12,
+          "response": {
+            "statement": "He has a record, knife fights included. Look at the facts.",
+            "vote": "guilty",
+            "conviction": 6,
+            "addressed_to": [
+              8
+            ],
+            "arguments": [
+              "record"
+            ]
+          },
+          "attempts": [
+            "{\"statement\": \"He has a record, knife fights included. Look at the facts.\", \"vote\": \"guilty\", \"conviction\": 6, \"addressed_to\": [8], \"arguments\": [\"record\"]}"
+          ],
+          "model": "heuristic-v1",
+          "status": "ok",
+          "changed_vote": false,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cost_usd": 0.0
+        }
+      ]
+    }
+  ],
+  "verdict": "hung"
+}
