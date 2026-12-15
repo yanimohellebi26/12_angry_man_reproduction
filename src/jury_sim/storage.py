@@ -50,13 +50,15 @@ def load_mapping(
     fallback_model: str | None = None,
     api_base: str | None = None,
     json_mode: bool = True,
+    reasoning_effort: str | None = None,
 ) -> dict[int, ModelSpec]:
     """Model of each juror: one model for all (`model`) and/or a JSON mapping file.
 
     Mapping file format::
 
         {"default": "ollama/qwen2.5:7b-instruct", "fallback": null,
-         "api_base": null, "json_mode": true, "jurors": {"8": "openai/gpt-4o-mini"}}
+         "api_base": null, "json_mode": true, "reasoning_effort": null,
+         "jurors": {"8": "openai/gpt-4o-mini"}}
     """
     data: dict = {}
     if mapping_file is not None:
@@ -66,12 +68,17 @@ def load_mapping(
     fallback = fallback_model or data.get("fallback")
     base = api_base or data.get("api_base")
     use_json = json_mode and bool(data.get("json_mode", True))
+    effort = reasoning_effort or data.get("reasoning_effort")
     specs: dict[int, ModelSpec] = {}
     for jid in juror_ids:
         chosen = per_juror.get(jid, default)
         if not chosen:
             raise ValueError(f"no model for juror {jid}: pass --model or a mapping file")
         specs[jid] = ModelSpec(
-            model=chosen, fallback_model=fallback, api_base=base, json_mode=use_json
+            model=chosen,
+            fallback_model=fallback,
+            api_base=base,
+            json_mode=use_json,
+            reasoning_effort=effort,
         )
     return specs

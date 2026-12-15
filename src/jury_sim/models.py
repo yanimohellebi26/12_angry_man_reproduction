@@ -166,6 +166,7 @@ class RunConfig(BaseModel):
     stop_on_unanimity: bool = True
     jurors: tuple[int, ...] = tuple(range(1, NUM_JURORS + 1))
     models: dict[int, str] = Field(default_factory=dict)
+    reasoning_effort: str | None = None
     temperature: float = 0.7
     max_tokens: int = 400
     context_rounds: int = Field(default=2, ge=1, description="Rounds shown in full.")

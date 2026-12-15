@@ -8,10 +8,11 @@ film *12 Angry Men*: one dissident, then a slow cascade from 11–1 for guilty t
 unanimous not guilty.
 
 > **Status.** The simulation, the metrics and the replay are built and tested.
-> **No LLM jury has been run yet.** The only figures in this README come from an
-> offline heuristic baseline (no LLM). It exercises the whole pipeline and serves
-> as a point of comparison. LLM runs need a GPU server or API keys, and have not
-> been done.
+> One LLM experiment has been run: 10 juries of `gemini-3.5-flash` over 12
+> deliberation rounds (December 2026, about $10 of API calls). Its 10 runs are
+> committed with every raw answer and are replayed by the tests. The five
+> experiments of the spec (faithful, permuted and homogeneous model mappings,
+> ablation, secret vote) have not been run.
 
 ## The question
 
@@ -79,28 +80,69 @@ faithful, permuted or homogeneous configurations of the spec).
 The metrics are checked on a scripted run that replays the film vote by vote: it
 scores DTW 0 and Spearman 1 (`tests/test_analysis.py`).
 
-## Results: the offline baseline
+## Results
 
-200 runs (seeds 0–199) of the heuristic backend, with 3 and with 12 deliberation
-rounds. Full summaries: [`results/heuristic-3r.md`](results/heuristic-3r.md),
-[`results/heuristic-12r.md`](results/heuristic-12r.md).
+Two batches with 12 deliberation rounds each: an LLM jury (10 runs) and the
+offline heuristic baseline (200 runs, seeds 0–199). Full summaries:
+[`results/llm-gemini35flash-12r.md`](results/llm-gemini35flash-12r.md),
+[`results/heuristic-12r.md`](results/heuristic-12r.md),
+[`results/heuristic-3r.md`](results/heuristic-3r.md) (baseline with 3 rounds).
 
-| | 3 rounds | 12 rounds | Film |
-|---|---|---|---|
-| Verdicts (not guilty / guilty / hung) | 0 / 0 / 200 | 0 / 1 / 199 | not guilty |
-| Mean not-guilty votes at the end | 1.65 | 5.03 | 12 |
-| Runs reaching 6 not-guilty votes | 0 % | 55 % | yes (4th vote) |
-| DTW to the film (mean ± sd) | 34.3 ± 4.2 | 20.5 ± 6.3 | 0 |
-| Spearman of the switching order (mean) | 0.65 (102 runs where defined) | 0.75 (199 runs) | 1 |
-| Votes Juror 8 spends in the minority | 4.0 of 4 | 9.8 of 13 | 3 of 7 |
-| Failed turns | 0 % | 0 % | — |
+**LLM jury.** All twelve jurors are `gemini-3.5-flash` on Vertex AI, thinking
+effort `minimal`, temperature 0.7, public votes. Each run is 12 jurors × 13 votes
+= 156 calls; the 10 runs cost $10.15 (1,560 calls, 5.3 M input and 0.25 M output
+tokens). No call failed and no answer needed a correction retry.
+
+| | LLM jury, 12 rounds | Baseline, 12 rounds | Baseline, 3 rounds | Film |
+|---|---|---|---|---|
+| Runs | 10 | 200 | 200 | — |
+| Verdicts (not guilty / guilty / hung) | 0 / 0 / 10 | 0 / 1 / 199 | 0 / 0 / 200 | not guilty |
+| Mean not-guilty votes at the end | 10.4 | 5.03 | 1.65 | 12 |
+| Runs reaching 6 not-guilty votes | 100 % | 55 % | 0 % | yes (4th vote) |
+| Switches back to guilty | none | 0.2–0.3 per round from round 7 | none | none |
+| DTW to the film (mean ± sd) | 7.6 ± 1.6 | 20.5 ± 6.3 | 34.3 ± 4.2 | 0 |
+| Spearman of the switching order (mean) | 0.88 (10 runs) | 0.75 (199 runs) | 0.65 (102 runs) | 1 |
+| Votes Juror 8 spends in the minority | 7.6 of 13 | 9.8 of 13 | 4.0 of 4 | 3 of 7 |
+| Failed turns | 0 % | 0 % | 0 % | — |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/trajectories-dark.png">
-  <img alt="Not-guilty votes per vote: the film rises from 1 to 12 in seven votes; the mean of 200 baseline runs rises slowly and levels off around 5 after about seven rounds." src="docs/img/trajectories-light.png">
+  <img alt="Not-guilty votes per vote. The film rises from 1 to 12 in seven votes. The LLM jury (mean of 10 runs) stays at 1 for two rounds, then climbs steadily to about 10 after 12 rounds. The offline baseline (mean of 200 runs) rises slowly and levels off around 5." src="docs/img/trajectories-light.png">
 </picture>
 
-What this shows, and what it does not:
+What the LLM runs show:
+
+- **The direction and the shape match the film, the speed does not.** Every run
+  moves one way, towards not guilty, with no juror switching back. Juror 8 is
+  alone at the initial vote and through the first two rounds in all 10 runs. The
+  juries reach six not-guilty votes around round 8; the film does it at its
+  fourth vote. After 12 rounds the juries stand at 10–2 (6 runs) or 11–1 (4 runs):
+  none reaches the unanimous not-guilty verdict, so all 10 count as hung.
+- **The holdouts are the film's.** Juror 9 is among the first to join Juror 8 in
+  all 10 runs (Juror 5 in 7 of them). Juror 3 still votes guilty at the end of 9
+  runs and Juror 10 at the end of 7; every other juror switches in every run. In
+  the film, Juror 9 switches first and Juror 3 last.
+- **Arguments.** Jurors voting not guilty use the knife, the train noise, the old
+  man's limp and the woman's eyesight in every run, the wound angle in 9, the
+  boy's memory under stress in 6, and the "I'm going to kill you" figure of speech
+  in 1. Detection is a keyword match, and the trial record states the raw facts
+  behind several of these arguments (the stroke, the passing train, the woman
+  rubbing her nose, the downward wound). "Found" means "used to argue for
+  acquittal", not "discovered".
+
+What these numbers cannot tell apart:
+
+- **Personas or film knowledge?** The personas follow the film's characters (a
+  wise old man, an angry father estranged from his son, a bigot). A close
+  switching order may come from those descriptions rather than from the
+  deliberation. The model may also know the film. Juror 7's persona only has
+  "tickets to tonight's ball game", yet in all 10 runs he names the Yankees, a
+  detail no prompt gives: the model takes it from the New York setting or from
+  the film, and this experiment cannot tell which.
+- **10 runs of one model.** The spread is small (DTW sd 1.6), but there is no
+  second model, no second temperature and no run longer than 12 rounds.
+
+What the baseline shows:
 
 - The baseline moves towards not guilty, but much more slowly than the film. It
   levels off around five not-guilty votes and never reaches a not-guilty verdict.
@@ -113,8 +155,10 @@ What this shows, and what it does not:
   this baseline: its defence lines are drawn from the film's list of arguments.
   The metric is meant for LLM jurors.
 
-These figures are pinned by a test: `tests/test_published_results.py` regenerates
-the 400 runs and requires the same summaries, field by field.
+These figures are pinned by tests: `tests/test_published_results.py` regenerates
+the 400 baseline runs and requires the same summaries, field by field. For the
+LLM jury, which cannot be regenerated identically, it replays the 10 recorded
+runs from their raw answers and recomputes the published summary from them.
 
 ## Running it
 
@@ -122,14 +166,25 @@ Python 3.11 or later. The core needs no LLM SDK and no API key.
 
 ```bash
 python -m pip install -e ".[dev]"   # add ,llm for real LLM jurors, ,plot for the figure
-make test       # 43 tests
+make test       # 51 tests, no network
 make lint       # ruff
 make demo       # one offline run: 12 jurors, initial vote, 3 rounds, verdict
-make replay     # re-execute the committed example run from its JSON
+make replay     # re-execute a recorded baseline run and a recorded LLM run from their JSON
 make baseline   # the 2 × 200 baseline runs above (a few seconds)
 ```
 
-With real LLM jurors (not run yet; copy `.env.example` to `.env` for API keys):
+With real LLM jurors (copy `.env.example` to `.env` for API keys). The published
+LLM runs used Gemini on Vertex AI, which needs no extra package
+(`src/jury_sim/core/vertex.py` uses the standard library only):
+
+```bash
+# VERTEX_API_KEY and VERTEX_PROJECT in .env; about $1 per 12-round run
+make llm LLM_RUNS=10   # = jury-sim batch --backend llm --model vertex/gemini-3.5-flash \
+                       #     --reasoning-effort minimal --rounds 12 --concurrency 12 ...
+make llm-analyze       # results/ from the recorded runs, no API call
+```
+
+Any other provider goes through LiteLLM:
 
 ```bash
 python -m pip install -e ".[llm]"
@@ -156,14 +211,16 @@ src/jury_sim/
   simulation.py     orchestrator: initial vote, rounds, verdict, replay
   backends.py       LLM, heuristic baseline, replay
   core/router.py    LiteLLM router: retries, fallback, per-provider limits, cost
+  core/vertex.py    Gemini on Vertex AI with the standard library (vertex/<model>)
   core/json_extract.py  tolerant JSON extraction (<think> tags, code fences, prose)
   jurors.py         the 12 personas and the trial record
   prompts.py        transcript window, vote modes, JSON contract
   film.py           the film's votes, switching order and pivotal arguments
   analysis.py       metrics and aggregation
   cli.py            run, batch, replay, analyze
-results/            published baseline summaries
-runs/examples/      one recorded run, replayed in CI
+results/            published summaries (baseline and LLM jury)
+runs/examples/      one recorded baseline run, replayed in CI
+runs/llm-gemini35flash-12r/  the 10 recorded LLM runs (every raw answer), replayed by the tests
 scripts/plot_trajectories.py  the figure above
 ```
 
@@ -174,18 +231,23 @@ implementation plan (in French).
 
 ## Limitations
 
-- **No LLM results yet.** This is the main one: the repository answers "can this
-  be measured, reproducibly?", not yet "do LLMs reproduce the film?".
+- **One model, 10 runs.** The LLM result is a single configuration
+  (`gemini-3.5-flash`, thinking `minimal`, temperature 0.7, 12 rounds). It shows
+  that the pipeline measures something and that this model's jury follows the
+  film's direction and order, not that "LLMs" reproduce the film.
 - The heuristic baseline is a toy model with hand-set constants. Its sentences
   are templates, not deliberation.
 - The models may know the film. Prompts never name it, but a model can still
-  recognise the plot from the trial record and recite it rather than deliberate.
+  recognise the plot from the trial record and recite it rather than deliberate
+  (see the Yankees detail above).
+- The personas follow the film's characters, so a matching switching order
+  partly reflects how the jurors were described.
 - A simulated round is not a formal vote in the film; DTW only partly corrects
   for this.
 - Argument detection is a keyword match. The LLM-as-judge planned in `PLAN.md`
   is not implemented, nor are the personality-consistency measures.
 - None of the five experiments of the spec (faithful, permutation, homogeneous,
-  ablation, secret vote) has been run with LLMs. The CLI has the options they
+  ablation, secret vote) has been run. The CLI has the options they
   need (`--mapping`, `--without`, `--vote-mode`), but the model mappings of the
   faithful and permuted configurations are not written yet.
 

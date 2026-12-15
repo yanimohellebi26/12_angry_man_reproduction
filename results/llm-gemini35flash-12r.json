@@ -1,0 +1,167 @@
+{
+  "aggregate": {
+    "n_runs": 10,
+    "backends": [
+      "llm"
+    ],
+    "verdicts": {
+      "guilty": 0,
+      "not_guilty": 0,
+      "hung": 10
+    },
+    "mean_not_guilty_trajectory": [
+      1.0,
+      1.0,
+      1.0,
+      1.9,
+      2.5,
+      3.3,
+      4.3,
+      5.4,
+      6.2,
+      7.8,
+      9.5,
+      10.0,
+      10.4
+    ],
+    "mean_switches_to_not_guilty_per_round": [
+      0.0,
+      0.0,
+      0.9,
+      0.6,
+      0.8,
+      1.0,
+      1.1,
+      0.8,
+      1.6,
+      1.7,
+      0.5,
+      0.4
+    ],
+    "mean_switches_to_guilty_per_round": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "dtw_mean": 7.6,
+    "dtw_std": 1.562,
+    "spearman_mean": 0.879,
+    "spearman_defined_runs": 10,
+    "tipping_rate": 1.0,
+    "dissident_holdout_mean": 7.6,
+    "argument_discovery_rate": {
+      "knife": 1.0,
+      "train_noise": 1.0,
+      "old_man_timing": 1.0,
+      "eyesight": 1.0,
+      "alibi_stress": 0.6,
+      "threat_figure_of_speech": 0.1,
+      "wound_angle": 0.9
+    },
+    "failed_turn_rate": 0.0
+  },
+  "film": {
+    "not_guilty_trajectory": [
+      1,
+      2,
+      4,
+      6,
+      9,
+      11,
+      12
+    ],
+    "switches_to_not_guilty_per_vote": [
+      1,
+      2,
+      2,
+      3,
+      2,
+      1
+    ],
+    "switches_to_guilty": 0,
+    "tipping_vote": 3,
+    "verdict": "not_guilty",
+    "dissident_holdout_votes": 3
+  },
+  "runs": [
+    {
+      "run_id": "gemini-flash-0000",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 3 5 6 6 7 9 10 10 10",
+      "dtw_to_film": 7.0,
+      "switch_order_spearman": 0.8736876103057304
+    },
+    {
+      "run_id": "gemini-flash-0001",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 4 4 4 6 7 8 10 10 10",
+      "dtw_to_film": 7.0,
+      "switch_order_spearman": 0.9480286738351255
+    },
+    {
+      "run_id": "gemini-flash-0002",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 4 7 7 8 10 10 10 10",
+      "dtw_to_film": 8.0,
+      "switch_order_spearman": 0.8602150537634409
+    },
+    {
+      "run_id": "gemini-flash-0003",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 3 3 3 4 6 7 9 10 10 10",
+      "dtw_to_film": 8.0,
+      "switch_order_spearman": 0.8877132277098893
+    },
+    {
+      "run_id": "gemini-flash-0004",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 3 3 3 4 5 8 10 10",
+      "dtw_to_film": 8.0,
+      "switch_order_spearman": 0.8494623655913979
+    },
+    {
+      "run_id": "gemini-flash-0005",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 3 3 5 7 7 8 10 10 11",
+      "dtw_to_film": 9.0,
+      "switch_order_spearman": 0.8734527742527023
+    },
+    {
+      "run_id": "gemini-flash-0006",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 2 2 2 3 4 4 6 8 10 10",
+      "dtw_to_film": 5.0,
+      "switch_order_spearman": 0.8591923207955153
+    },
+    {
+      "run_id": "gemini-flash-0007",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 1 1 3 3 4 6 7 9 10 11",
+      "dtw_to_film": 5.0,
+      "switch_order_spearman": 0.8541141607876793
+    },
+    {
+      "run_id": "gemini-flash-0008",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 3 3 3 5 7 7 8 10 10 11",
+      "dtw_to_film": 10.0,
+      "switch_order_spearman": 0.8734527742527023
+    },
+    {
+      "run_id": "gemini-flash-0009",
+      "verdict": "hung",
+      "not_guilty_trajectory": "1 1 1 3 3 3 3 4 5 8 10 10 11",
+      "dtw_to_film": 9.0,
+      "switch_order_spearman": 0.9069781954405566
+    }
+  ]
+}
