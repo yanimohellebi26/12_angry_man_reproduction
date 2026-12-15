@@ -43,7 +43,9 @@ jobs:
       - name: Tests
         run: pytest
 
-      # End to end: re-execute the committed example run from its JSON
+      # End to end: re-execute committed runs from their JSON, without any model
       # (exits 1 if the replay differs from the recording).
-      - name: Replay the example run
-        run: jury-sim replay runs/examples/heuristic_seed0.json
+      - name: Replay the recorded runs
+        run: |
+          jury-sim replay runs/examples/heuristic_seed0.json
+          jury-sim replay runs/llm-gemini35flash-12r/run_0000.json

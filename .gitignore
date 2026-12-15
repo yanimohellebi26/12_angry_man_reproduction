@@ -28,10 +28,14 @@ htmlcov/
 coverage.xml
 
 # --- Données générées par les simulations ---------------------------------
-# Les runs bruts sont regénérables ; seuls les exemples de runs/examples/ et
+# Les runs bruts hors LLM sont regénérables ; seuls les exemples de runs/examples/,
+# les runs LLM publiés (payants et non déterministes, rejoués par les tests) et
 # les résultats agrégés de results/ sont versionnés.
 runs/*
 !runs/examples/
+!runs/llm-gemini35flash-12r/
+runs/llm-gemini35flash-12r/*/
+runs/llm-gemini35flash-12r/summary.*
 *.jsonl
 
 # --- Éditeurs et système ---------------------------------------------------

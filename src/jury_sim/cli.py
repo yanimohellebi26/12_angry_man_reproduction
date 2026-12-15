@@ -2,6 +2,7 @@
 
     jury-sim run --backend heuristic --seed 1 --out runs/demo.json
     jury-sim run --backend llm --model ollama/qwen2.5:7b-instruct --out runs/llm.json
+    jury-sim run --backend llm --model vertex/gemini-3.5-flash --reasoning-effort minimal
     jury-sim replay runs/demo.json --transcript
     jury-sim batch --backend heuristic --runs 200 --out-dir runs/heuristic
     jury-sim analyze runs/heuristic/run_*.json --markdown results/heuristic.md
@@ -31,6 +32,10 @@ def _add_run_options(p: argparse.ArgumentParser) -> None:
     p.add_argument("--fallback-model", help="model used when the primary one keeps failing")
     p.add_argument("--api-base", help="endpoint for local servers (Ollama, vLLM)")
     p.add_argument("--no-json-mode", action="store_true", help="do not request provider JSON mode")
+    p.add_argument("--reasoning-effort", choices=("minimal", "low", "medium", "high"),
+                   help="thinking budget of reasoning models (use minimal for vertex/gemini-3.5-flash)")
+    p.add_argument("--concurrency", type=int, default=4,
+                   help="simultaneous calls per provider (12 = a whole round at once)")
     p.add_argument("--rounds", type=int, default=3, help="deliberation rounds after the initial vote")
     p.add_argument("--vote-mode", choices=[m.value for m in VoteMode], default=VoteMode.PUBLIC.value)
     p.add_argument("--without", type=int, nargs="*", default=[], help="jurors to remove (ablation)")
@@ -54,10 +59,14 @@ def _config_and_backend(args: argparse.Namespace, seed: int) -> tuple[RunConfig,
             fallback_model=args.fallback_model,
             api_base=args.api_base,
             json_mode=not args.no_json_mode,
+            reasoning_effort=args.reasoning_effort,
         )
         models = {j: s.model for j, s in specs.items()}
-        backend = LLMBackend(LiteLLMRouter(), specs)
+        efforts = {s.reasoning_effort for s in specs.values()}
+        effort = efforts.pop() if len(efforts) == 1 else None
+        backend = LLMBackend(LiteLLMRouter(provider_concurrency=args.concurrency), specs)
     else:
+        effort = None
         backend = HeuristicBackend(select_profiles(jurors), seed=seed)
     config = RunConfig(
         backend=args.backend,
@@ -66,6 +75,7 @@ def _config_and_backend(args: argparse.Namespace, seed: int) -> tuple[RunConfig,
         stop_on_unanimity=not args.no_stop,
         jurors=jurors,
         models=models,
+        reasoning_effort=effort,
         temperature=args.temperature,
         max_tokens=args.max_tokens,
         context_rounds=args.context_rounds,
