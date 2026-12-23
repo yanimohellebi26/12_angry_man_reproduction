@@ -43,6 +43,10 @@ jobs:
       - name: Tests
         run: pytest
 
+      # The replay page: its totals must be the published ones.
+      - name: Replay page logic
+        run: node --test tests/site.test.mjs
+
       # End to end: re-execute committed runs from their JSON, without any model
       # (exits 1 if the replay differs from the recording).
       - name: Replay the recorded runs

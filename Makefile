@@ -8,7 +8,7 @@ LLM_ROUNDS ?= 12
 LLM_SEED ?= 0
 LLM_OUT ?= runs/llm-gemini35flash-12r
 
-.PHONY: install test lint demo replay baseline llm llm-analyze
+.PHONY: install test lint demo replay baseline llm llm-analyze site-data site-test site
 
 install:  ## core + dev tools (add ,llm for real LLM jurors, ,plot for figures)
 	$(PY) -m pip install -e ".[dev]"
@@ -35,3 +35,12 @@ llm:  ## LLM jury runs, seeds LLM_SEED..LLM_SEED+LLM_RUNS-1 (paid API calls: up 
 
 llm-analyze:  ## recompute results/ from the recorded LLM runs (no API call)
 	$(PY) -m jury_sim analyze runs/llm-gemini35flash-12r/run_*.json --out results/llm-gemini35flash-12r --title "LLM jury: gemini-3.5-flash (thinking minimal), 12 deliberation rounds"
+
+site-data:  ## rebuild site/data/ (the replay page) from the recorded LLM runs
+	$(PY) scripts/build_site_data.py
+
+site-test:  ## the page's own logic (needs Node 20+)
+	node --test tests/site.test.mjs
+
+site:  ## serve the replay page on http://localhost:8012
+	$(PY) -m http.server 8012 --bind 127.0.0.1 --directory site
