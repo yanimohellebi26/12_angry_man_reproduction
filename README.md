@@ -2,11 +2,11 @@
 
 [![CI](https://github.com/yanimohellebi26/12_angry_man_reproduction/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/12_angry_man_reproduction/actions/workflows/ci.yml)
 
-**Live replay: <https://twelve-ai-jurors.vercel.app>.** Pick one of the ten recorded
+**Replay page** (`make site`, then <http://localhost:8012>): pick one of the ten recorded
 juries, step through its thirteen votes, read what each juror says and follow the
 not-guilty count against the film's.
 
-[![The replay page: a jury table seen from above, folded ballots in front of twelve numbered chairs, the statement of Juror 9 and the not-guilty curve against the film's](docs/img/replay.png)](https://twelve-ai-jurors.vercel.app)
+![The replay page: a jury table seen from above, folded ballots in front of twelve numbered chairs, the statement of Juror 9 and the not-guilty curve against the film's](docs/img/replay.png)
 
 Twelve jurors, each played by an LLM with a persona, deliberate a murder trial.
 The question is whether the vote dynamics they produce resemble those of the 1957
