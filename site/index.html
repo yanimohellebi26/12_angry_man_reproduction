@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twelve AI jurors, one murder trial</title>
+<meta name="description" content="Replay ten recorded juries of twelve language-model jurors, vote by vote, against the votes of the film 12 Angry Men.">
+<meta name="theme-color" content="#474745">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Twelve AI jurors, one murder trial">
+<meta property="og:description" content="Ten recorded juries, thirteen votes each, set against the film. None ends unanimous.">
+<meta property="og:image" content="https://twelve-ai-jurors.vercel.app/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#room" data-t="skip">Skip to the jury room</a>
+
+<header class="top">
+  <h1 data-t="title">Twelve AI jurors, one murder trial</h1>
+  <p class="lede" data-t="lede">Ten juries of language models deliberated on the case of 12 Angry Men. In the film, one doubter wins over the other eleven in seven votes. Here, after thirteen votes, all ten juries end without unanimity.</p>
+  <nav class="links">
+    <button type="button" id="lang" lang="fr">Français</button>
+    <a href="https://github.com/yanimohellebi26/12_angry_man_reproduction" data-t="code">Code and data</a>
+  </nav>
+</header>
+
+<main>
+  <fieldset class="juries">
+    <legend data-t="pick">Choose a jury</legend>
+    <div id="juries"></div>
+  </fieldset>
+
+  <section class="stage" id="room" tabindex="-1" aria-labelledby="vote-name">
+    <div class="room" id="scene">
+      <div class="floor" aria-hidden="true"></div>
+      <div class="table" aria-hidden="true"><i class="glass a"></i><i class="glass b"></i><i class="ashtray"></i></div>
+      <div class="light" aria-hidden="true"></div>
+      <div class="sheet" aria-hidden="true">
+        <p class="ng"><b id="sheet-ng">1</b><span data-t="ng">Not guilty</span></p>
+        <p><b id="sheet-g">11</b><span data-t="g">Guilty</span></p>
+      </div>
+      <div class="seats" id="seats"></div>
+    </div>
+
+    <div class="transport">
+      <button type="button" class="square" id="prev" data-t-label="prev" aria-label="Previous vote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="play" class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tri" d="M8 5l11 7-11 7z"/><path class="bars" d="M8 5h3v14H8zM14 5h3v14h-3z"/></svg><span id="play-text">Play</span></button>
+      <button type="button" class="square" id="next" data-t-label="next" aria-label="Next vote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <p class="now" aria-live="polite"><strong id="vote-name">Vote 1 of 13</strong> <span id="vote-tally"></span></p>
+    </div>
+  </section>
+
+  <section class="juror" id="juror" aria-labelledby="juror-name">
+    <header>
+      <div>
+        <h2 id="juror-name">Juror 8</h2>
+        <p id="juror-role">The Dissident</p>
+      </div>
+      <button type="button" class="square" id="juror-prev" data-t-label="jprev" aria-label="Previous juror"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="square" id="juror-next" data-t-label="jnext" aria-label="Next juror"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </header>
+    <p class="verdict" id="juror-vote"></p>
+    <blockquote id="statement" lang="en"></blockquote>
+    <dl>
+      <div><dt data-t="conviction">Conviction</dt><dd id="conviction"></dd></div>
+      <div id="to-row"><dt data-t="to">Speaks to</dt><dd id="to"></dd></div>
+      <div id="args-row"><dt data-t="args">Arguments cited</dt><dd id="args" lang="en"></dd></div>
+    </dl>
+    <p class="changed" id="changed"></p>
+    <div class="track">
+      <h3 id="track-title"></h3>
+      <div id="track"></div>
+    </div>
+  </section>
+
+  <section class="curve" aria-labelledby="curve-title">
+    <h2 id="curve-title" data-t="curve">“Not guilty” votes, against the film</h2>
+    <p id="curve-note"></p>
+    <div class="plot" id="plot"></div>
+    <input type="range" id="scrub" min="1" max="13" step="1" value="1" data-t-label="scrub" aria-label="Vote">
+  </section>
+
+  <section class="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title" data-t="notes">What this shows, and what it doesn’t</h2>
+    <div>
+      <p data-t="n1">Every juror is gemini-3.5-flash with a temperament and the trial record, recorded in December 2026. This page plays the recordings back; no model is called.</p>
+      <p data-t="n2">The juries move the way the film does, only slower: Juror 9 is always among the first to join Juror 8, and nobody goes back to guilty. Six juries stop at 10–2 and four at 11–1.</p>
+      <p data-t="n3">That is weak evidence about deliberation. The personas are modelled on the film’s characters, and the model may know the story. There is one model and ten runs.</p>
+      <p data-t="n4">The film takes seven formal votes; here a vote follows every round of discussion. Compare the shape of the two curves more than their timing.</p>
+    </div>
+  </section>
+</main>
+
+<div class="error" id="error" role="alert" hidden>
+  <p data-t="error">The recording did not load. Check your connection, then try again.</p>
+  <button type="button" id="retry" data-t="retry">Try again</button>
+</div>
+
+<noscript><p class="error">This replay needs JavaScript. The recordings and results are also in the GitHub repository linked above.</p></noscript>
+</body>
+</html>

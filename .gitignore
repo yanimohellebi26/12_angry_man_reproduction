@@ -38,6 +38,10 @@ runs/llm-gemini35flash-12r/*/
 runs/llm-gemini35flash-12r/summary.*
 *.jsonl
 
+# --- Déploiement et captures de travail ------------------------------------
+.vercel/
+.travail/
+
 # --- Éditeurs et système ---------------------------------------------------
 .idea/
 .vscode/

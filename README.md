@@ -2,6 +2,12 @@
 
 [![CI](https://github.com/yanimohellebi26/12_angry_man_reproduction/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/12_angry_man_reproduction/actions/workflows/ci.yml)
 
+**Live replay: <https://twelve-ai-jurors.vercel.app>.** Pick one of the ten recorded
+juries, step through its thirteen votes, read what each juror says and follow the
+not-guilty count against the film's.
+
+[![The replay page: a jury table seen from above, folded ballots in front of twelve numbered chairs, the statement of Juror 9 and the not-guilty curve against the film's](docs/img/replay.png)](https://twelve-ai-jurors.vercel.app)
+
 Twelve jurors, each played by an LLM with a persona, deliberate a murder trial.
 The question is whether the vote dynamics they produce resemble those of the 1957
 film *12 Angry Men*: one dissident, then a slow cascade from 11–1 for guilty to a
@@ -166,11 +172,14 @@ Python 3.11 or later. The core needs no LLM SDK and no API key.
 
 ```bash
 python -m pip install -e ".[dev]"   # add ,llm for real LLM jurors, ,plot for the figure
-make test       # 51 tests, no network
+make test       # 53 tests, no network
 make lint       # ruff
 make demo       # one offline run: 12 jurors, initial vote, 3 rounds, verdict
 make replay     # re-execute a recorded baseline run and a recorded LLM run from their JSON
 make baseline   # the 2 × 200 baseline runs above (a few seconds)
+make site       # the replay page on http://localhost:8012
+make site-data  # rebuild its data from the recorded runs
+make site-test  # its totals against results/ (Node 20 or later)
 ```
 
 With real LLM jurors (copy `.env.example` to `.env` for API keys). The published
@@ -222,6 +231,8 @@ results/            published summaries (baseline and LLM jury)
 runs/examples/      one recorded baseline run, replayed in CI
 runs/llm-gemini35flash-12r/  the 10 recorded LLM runs (every raw answer), replayed by the tests
 scripts/plot_trajectories.py  the figure above
+scripts/build_site_data.py    site/data/ from the recorded runs
+site/               the replay page: static HTML, CSS and JavaScript, no build, no model call
 ```
 
 The router, the JSON extraction, the orchestration pattern and two metrics
@@ -253,4 +264,5 @@ implementation plan (in French).
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT — see [`LICENSE`](LICENSE). The page's typeface, Libre Franklin, is under the SIL
+Open Font License ([`site/fonts/OFL.txt`](site/fonts/OFL.txt)).
