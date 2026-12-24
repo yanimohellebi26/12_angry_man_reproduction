@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/yanimohellebi26/12_angry_man_reproduction/actions/workflows/ci.yml/badge.svg)](https://github.com/yanimohellebi26/12_angry_man_reproduction/actions/workflows/ci.yml)
 
-**Replay page** (`make site`, then <http://localhost:8012>): pick one of the ten recorded
+**Replay page: [twelve-ai-jurors.vercel.app](https://twelve-ai-jurors.vercel.app)** (or `make site`, then <http://localhost:8012>): pick one of the ten recorded
 juries, step through its thirteen votes, read what each juror says and follow the
 not-guilty count against the film's.
 
