@@ -31,9 +31,11 @@ from typing import Any
 VERTEX_PREFIX = "vertex/"
 
 # USD per token (input, output). Output includes thinking tokens. Source: LiteLLM's
-# price table for gemini/gemini-3.5-flash (Google's list price), December 2026.
+# price table for gemini/<model> (Google's list price), December 2026.
 PRICES: dict[str, tuple[float, float]] = {
     "gemini-3.5-flash": (1.5e-6, 9e-6),
+    "gemini-3.5-flash-lite": (0.3e-6, 2.5e-6),
+    "gemini-3.1-flash-lite": (0.25e-6, 1.5e-6),
 }
 
 # (url, headers, body, timeout) -> (HTTP status, response body)

@@ -34,8 +34,11 @@ coverage.xml
 runs/*
 !runs/examples/
 !runs/llm-gemini35flash-12r/
+!runs/llm-permuted-12r/
 runs/llm-gemini35flash-12r/*/
 runs/llm-gemini35flash-12r/summary.*
+runs/llm-permuted-12r/*/
+runs/llm-permuted-12r/summary.*
 *.jsonl
 
 # --- Déploiement et captures de travail ------------------------------------

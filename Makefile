@@ -7,8 +7,11 @@ LLM_RUNS ?= 10
 LLM_ROUNDS ?= 12
 LLM_SEED ?= 0
 LLM_OUT ?= runs/llm-gemini35flash-12r
+# Permuted variant: three models share the seats (use a multiple of 3 runs)
+PERMUTED_MODELS ?= vertex/gemini-3.5-flash vertex/gemini-3.5-flash-lite vertex/gemini-3.1-flash-lite
+PERMUTED_OUT ?= runs/llm-permuted-12r
 
-.PHONY: install test lint demo replay baseline llm llm-analyze site-data site-test site
+.PHONY: install test lint demo replay baseline llm llm-analyze permuted permuted-analyze site-data site-test site
 
 install:  ## core + dev tools (add ,llm for real LLM jurors, ,plot for figures)
 	$(PY) -m pip install -e ".[dev]"
@@ -35,6 +38,13 @@ llm:  ## LLM jury runs, seeds LLM_SEED..LLM_SEED+LLM_RUNS-1 (paid API calls: up 
 
 llm-analyze:  ## recompute results/ from the recorded LLM runs (no API call)
 	$(PY) -m jury_sim analyze runs/llm-gemini35flash-12r/run_*.json --out results/llm-gemini35flash-12r --title "LLM jury: gemini-3.5-flash (thinking minimal), 12 deliberation rounds"
+
+permuted:  ## the permuted variant, same settings as `llm` (paid API calls, about $$0.5 per run)
+	$(PY) -m jury_sim batch --backend llm --permute-models $(PERMUTED_MODELS) --reasoning-effort $(LLM_EFFORT) --runs $(LLM_RUNS) --rounds $(LLM_ROUNDS) --seed $(LLM_SEED) --concurrency 12 --out-dir $(PERMUTED_OUT) --prefix permuted- --title "Permuted models, $(LLM_ROUNDS) rounds"
+
+permuted-analyze:  ## recompute the results/ of the permuted variant (no API call)
+	$(PY) -m jury_sim analyze runs/llm-permuted-12r/run_*.json --out results/llm-permuted-12r --title "LLM jury: three Gemini models permuted between the seats, 12 deliberation rounds"
+	$(PY) -m jury_sim by-model runs/llm-permuted-12r/run_*.json --out results/llm-permuted-12r-by-model --title "Permuted models: juror and model effects"
 
 site-data:  ## rebuild site/data/ (the replay page) from the recorded LLM runs
 	$(PY) scripts/build_site_data.py
