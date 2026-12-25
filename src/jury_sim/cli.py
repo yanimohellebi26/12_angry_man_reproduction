@@ -5,6 +5,8 @@
     jury-sim run --backend llm --model vertex/gemini-3.5-flash --reasoning-effort minimal
     jury-sim replay runs/demo.json --transcript
     jury-sim batch --backend heuristic --runs 200 --out-dir runs/heuristic
+    jury-sim batch --backend llm --permute-models vertex/a vertex/b vertex/c --runs 9 --out-dir runs/p
+    jury-sim by-model runs/p/run_*.json --out results/p-by-model
     jury-sim analyze runs/heuristic/run_*.json --markdown results/heuristic.md
 """
 
@@ -21,6 +23,7 @@ from jury_sim.backends import Backend, HeuristicBackend, LLMBackend
 from jury_sim.core.router import LiteLLMRouter
 from jury_sim.jurors import select_profiles
 from jury_sim.models import NUM_JURORS, RoundRecord, RunConfig, RunRecord, VoteMode
+from jury_sim.permutation import permuted_models, seat_effects, seat_effects_markdown
 from jury_sim.simulation import JuryOrchestrator, replay
 from jury_sim.storage import load_env_file, load_mapping, load_run, save_run
 
@@ -29,6 +32,8 @@ def _add_run_options(p: argparse.ArgumentParser) -> None:
     p.add_argument("--backend", choices=("heuristic", "llm"), default="heuristic")
     p.add_argument("--model", help="LiteLLM model id for every juror, e.g. ollama/qwen2.5:7b-instruct")
     p.add_argument("--mapping", type=Path, help="JSON file mapping jurors to models")
+    p.add_argument("--permute-models", nargs="+", metavar="MODEL",
+                   help="share the seats between these models and permute them from seed to seed")
     p.add_argument("--fallback-model", help="model used when the primary one keeps failing")
     p.add_argument("--api-base", help="endpoint for local servers (Ollama, vLLM)")
     p.add_argument("--no-json-mode", action="store_true", help="do not request provider JSON mode")
@@ -60,6 +65,7 @@ def _config_and_backend(args: argparse.Namespace, seed: int) -> tuple[RunConfig,
             api_base=args.api_base,
             json_mode=not args.no_json_mode,
             reasoning_effort=args.reasoning_effort,
+            models=permuted_models(args.permute_models, jurors, seed) if args.permute_models else None,
         )
         models = {j: s.model for j, s in specs.items()}
         efforts = {s.reasoning_effort for s in specs.values()}
@@ -185,6 +191,16 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_by_model(args: argparse.Namespace) -> int:
+    effects = seat_effects([load_run(path) for path in args.files])
+    markdown = seat_effects_markdown(effects, title=args.title or "Juror and model effects")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.with_suffix(".json").write_text(effects.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    args.out.with_suffix(".md").write_text(markdown + "\n", encoding="utf-8")
+    print(markdown)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="jury-sim", description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -214,6 +230,12 @@ def build_parser() -> argparse.ArgumentParser:
     ana.add_argument("--out", type=Path, help="output stem: writes <stem>.json and <stem>.md")
     ana.add_argument("--title")
     ana.set_defaults(func=cmd_analyze)
+
+    bym = sub.add_parser("by-model", help="permuted runs: is it the juror or the model that decides?")
+    bym.add_argument("files", type=Path, nargs="+")
+    bym.add_argument("--out", type=Path, required=True, help="output stem (.json and .md)")
+    bym.add_argument("--title")
+    bym.set_defaults(func=cmd_by_model)
     return parser
 
 

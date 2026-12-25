@@ -14,11 +14,11 @@ film *12 Angry Men*: one dissident, then a slow cascade from 11–1 for guilty t
 unanimous not guilty.
 
 > **Status.** The simulation, the metrics and the replay are built and tested.
-> One LLM experiment has been run: 10 juries of `gemini-3.5-flash` over 12
-> deliberation rounds (December 2026, about $10 of API calls). Its 10 runs are
-> committed with every raw answer and are replayed by the tests. The five
-> experiments of the spec (faithful, permuted and homogeneous model mappings,
-> ablation, secret vote) have not been run.
+> Two LLM batches have been run over 12 deliberation rounds (December 2026, about
+> $14 of API calls): 10 juries of `gemini-3.5-flash`, then 9 juries that share the
+> seats between three Gemini models. All 19 runs are committed with every raw
+> answer and are replayed by the tests. The experiments of the spec (six model
+> families, 50 runs or more each, ablation, secret vote) have not been run.
 
 ## The question
 
@@ -68,7 +68,8 @@ through the parser and the orchestrator and checks that the result is identical.
 
 **Variants.** `--vote-mode secret` (the transcript shows tallies, not individual
 votes), `--without 8` (ablation), `--mapping` (one model per juror, for the
-faithful, permuted or homogeneous configurations of the spec).
+faithful, permuted or homogeneous configurations of the spec), `--permute-models`
+(several models share the seats, permuted from one seed to the next).
 
 **Metrics** (`src/jury_sim/analysis.py`), per run and over a batch:
 
@@ -88,9 +89,11 @@ scores DTW 0 and Spearman 1 (`tests/test_analysis.py`).
 
 ## Results
 
-Two batches with 12 deliberation rounds each: an LLM jury (10 runs) and the
-offline heuristic baseline (200 runs, seeds 0–199). Full summaries:
+The main comparison sets an LLM jury (10 runs) against the offline heuristic
+baseline (200 runs, seeds 0–199), both with 12 deliberation rounds. A second LLM
+batch, with [permuted models](#does-it-depend-on-one-model), follows. Full summaries:
 [`results/llm-gemini35flash-12r.md`](results/llm-gemini35flash-12r.md),
+[`results/llm-permuted-12r.md`](results/llm-permuted-12r.md),
 [`results/heuristic-12r.md`](results/heuristic-12r.md),
 [`results/heuristic-3r.md`](results/heuristic-3r.md) (baseline with 3 rounds).
 
@@ -145,10 +148,47 @@ What these numbers cannot tell apart:
   "tickets to tonight's ball game", yet in all 10 runs he names the Yankees, a
   detail no prompt gives: the model takes it from the New York setting or from
   the film, and this experiment cannot tell which.
-- **10 runs of one model.** The spread is small (DTW sd 1.6), but there is no
-  second model, no second temperature and no run longer than 12 rounds.
+- **Longer or hotter runs.** There is no second temperature and no run longer
+  than 12 rounds.
 
-What the baseline shows:
+### Does it depend on one model?
+
+Nine more juries share the twelve seats between `gemini-3.5-flash`,
+`gemini-3.5-flash-lite` and `gemini-3.1-flash-lite`, four seats each, with the
+settings above. The seats are permuted so that each juror is played three times by
+each model. 1,405 calls, $3.94, no failed turn, one correction retry.
+
+| | One model (10 runs) | Three models, permuted (9 runs) |
+|---|---|---|
+| Verdicts | 10 hung | 9 hung |
+| Mean not-guilty votes at the end | 10.4 | 9.4 |
+| Runs reaching 6 not-guilty votes | 100 % | 100 % |
+| DTW to the film (mean ± sd) | 7.6 ± 1.6 | 9.7 ± 2.5 |
+| Spearman of the switching order (mean) | 0.88 | 0.90 |
+| Juror 9 among the first to join Juror 8 | 10 of 10 | 7 of 9 |
+| Jurors 3 and 10 both guilty at the end | 6 of 10 | 9 of 9 |
+| Switches back to guilty | 0 | 3, all by Juror 12, in 2 runs |
+
+Three criteria were committed before the runs
+([`permutation.py`](src/jury_sim/permutation.py)), and all three are met: every
+jury reaches six not-guilty votes, the mean Spearman is at least 0.7 (the lowest
+run is at 0.82), and the juror explains more of the switching times than the model
+does. The juror accounts for 85 % of their spread and the model for 1 %
+([table per juror and model](results/llm-permuted-12r-by-model.md)). With 11
+jurors and 3 models over 99 seats, chance alone would give about 10 % and 2 %.
+
+So the switching order does not come from `gemini-3.5-flash` alone. It follows the
+persona, whichever of the three models plays it, which also means that it says
+little about the deliberation itself. The final count and the distance to the film
+move more: one mixed jury stops at 7–5.
+
+The Yankees are a model's habit: Juror 7 names them in the three juries where
+`gemini-3.5-flash` plays him and in none of the other six.
+
+All three models come from Google and may share training data, including what they
+know of the film. A model from another family has not been tried.
+
+### The baseline
 
 - The baseline moves towards not guilty, but much more slowly than the film. It
   levels off around five not-guilty votes and never reaches a not-guilty verdict.
@@ -163,8 +203,8 @@ What the baseline shows:
 
 These figures are pinned by tests: `tests/test_published_results.py` regenerates
 the 400 baseline runs and requires the same summaries, field by field. For the
-LLM jury, which cannot be regenerated identically, it replays the 10 recorded
-runs from their raw answers and recomputes the published summary from them.
+LLM juries, which cannot be regenerated identically, it replays the 19 recorded
+runs from their raw answers and recomputes the published summaries from them.
 
 ## Running it
 
@@ -172,7 +212,7 @@ Python 3.11 or later. The core needs no LLM SDK and no API key.
 
 ```bash
 python -m pip install -e ".[dev]"   # add ,llm for real LLM jurors, ,plot for the figure
-make test       # 53 tests, no network
+make test       # 62 tests, no network
 make lint       # ruff
 make demo       # one offline run: 12 jurors, initial vote, 3 rounds, verdict
 make replay     # re-execute a recorded baseline run and a recorded LLM run from their JSON
@@ -191,6 +231,8 @@ LLM runs used Gemini on Vertex AI, which needs no extra package
 make llm LLM_RUNS=10   # = jury-sim batch --backend llm --model vertex/gemini-3.5-flash \
                        #     --reasoning-effort minimal --rounds 12 --concurrency 12 ...
 make llm-analyze       # results/ from the recorded runs, no API call
+make permuted LLM_RUNS=9   # three models permuted between the seats, about $0.45 per run
+make permuted-analyze      # its results/, no API call
 ```
 
 Any other provider goes through LiteLLM:
@@ -226,10 +268,12 @@ src/jury_sim/
   prompts.py        transcript window, vote modes, JSON contract
   film.py           the film's votes, switching order and pivotal arguments
   analysis.py       metrics and aggregation
-  cli.py            run, batch, replay, analyze
-results/            published summaries (baseline and LLM jury)
+  permutation.py    models permuted between the seats, juror and model effects
+  cli.py            run, batch, replay, analyze, by-model
+results/            published summaries (baseline and LLM juries)
 runs/examples/      one recorded baseline run, replayed in CI
 runs/llm-gemini35flash-12r/  the 10 recorded LLM runs (every raw answer), replayed by the tests
+runs/llm-permuted-12r/       the 9 recorded runs with permuted models, replayed by the tests
 scripts/plot_trajectories.py  the figure above
 scripts/build_site_data.py    site/data/ from the recorded runs
 site/               the replay page: static HTML, CSS and JavaScript, no build, no model call
@@ -242,10 +286,10 @@ implementation plan (in French).
 
 ## Limitations
 
-- **One model, 10 runs.** The LLM result is a single configuration
-  (`gemini-3.5-flash`, thinking `minimal`, temperature 0.7, 12 rounds). It shows
-  that the pipeline measures something and that this model's jury follows the
-  film's direction and order, not that "LLMs" reproduce the film.
+- **One model family, 19 runs.** The LLM results cover three Gemini models with
+  one set of parameters (thinking `minimal`, temperature 0.7, 12 rounds). They show
+  that these juries follow the film's direction and order, not that "LLMs"
+  reproduce the film.
 - The heuristic baseline is a toy model with hand-set constants. Its sentences
   are templates, not deliberation.
 - The models may know the film. Prompts never name it, but a model can still
@@ -257,10 +301,11 @@ implementation plan (in French).
   for this.
 - Argument detection is a keyword match. The LLM-as-judge planned in `PLAN.md`
   is not implemented, nor are the personality-consistency measures.
-- None of the five experiments of the spec (faithful, permutation, homogeneous,
-  ablation, secret vote) has been run. The CLI has the options they
-  need (`--mapping`, `--without`, `--vote-mode`), but the model mappings of the
-  faithful and permuted configurations are not written yet.
+- None of the five experiments of the spec has been run as specified. The two LLM
+  batches are small versions of the homogeneous and permuted ones, on Gemini only.
+  The faithful mapping (one model family per group of jurors), the ablation and the
+  secret vote remain; the CLI has the options they need (`--mapping`, `--without`,
+  `--vote-mode`).
 
 ## License
 

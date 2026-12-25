@@ -51,8 +51,9 @@ def load_mapping(
     api_base: str | None = None,
     json_mode: bool = True,
     reasoning_effort: str | None = None,
+    models: dict[int, str] | None = None,
 ) -> dict[int, ModelSpec]:
-    """Model of each juror: one model for all (`model`) and/or a JSON mapping file.
+    """Model of each juror: one for all (`model`), a JSON mapping file, or given (`models`).
 
     Mapping file format::
 
@@ -65,6 +66,7 @@ def load_mapping(
         data = json.loads(mapping_file.read_text(encoding="utf-8"))
     default = model or data.get("default")
     per_juror = {int(k): v for k, v in data.get("jurors", {}).items()}
+    per_juror |= models or {}
     fallback = fallback_model or data.get("fallback")
     base = api_base or data.get("api_base")
     use_json = json_mode and bool(data.get("json_mode", True))

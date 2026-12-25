@@ -1,0 +1,82 @@
+{
+  "n_runs": 9,
+  "by_model": {
+    "vertex/gemini-3.1-flash-lite": {
+      "seats": 33,
+      "mean_first_not_guilty_vote": 6.7,
+      "never_not_guilty": 8,
+      "failed_turns": 0
+    },
+    "vertex/gemini-3.5-flash": {
+      "seats": 33,
+      "mean_first_not_guilty_vote": 7.09,
+      "never_not_guilty": 6,
+      "failed_turns": 0
+    },
+    "vertex/gemini-3.5-flash-lite": {
+      "seats": 33,
+      "mean_first_not_guilty_vote": 7.67,
+      "never_not_guilty": 9,
+      "failed_turns": 0
+    }
+  },
+  "by_juror": {
+    "1": {
+      "vertex/gemini-3.1-flash-lite": 6.67,
+      "vertex/gemini-3.5-flash": 7.67,
+      "vertex/gemini-3.5-flash-lite": 11.0
+    },
+    "2": {
+      "vertex/gemini-3.1-flash-lite": 3.0,
+      "vertex/gemini-3.5-flash": 5.33,
+      "vertex/gemini-3.5-flash-lite": 4.33
+    },
+    "3": {
+      "vertex/gemini-3.1-flash-lite": 13.0,
+      "vertex/gemini-3.5-flash": 13.0,
+      "vertex/gemini-3.5-flash-lite": 13.0
+    },
+    "4": {
+      "vertex/gemini-3.1-flash-lite": 12.0,
+      "vertex/gemini-3.5-flash": 7.33,
+      "vertex/gemini-3.5-flash-lite": 11.33
+    },
+    "5": {
+      "vertex/gemini-3.1-flash-lite": 1.67,
+      "vertex/gemini-3.5-flash": 4.33,
+      "vertex/gemini-3.5-flash-lite": 2.67
+    },
+    "6": {
+      "vertex/gemini-3.1-flash-lite": 4.67,
+      "vertex/gemini-3.5-flash": 4.33,
+      "vertex/gemini-3.5-flash-lite": 6.33
+    },
+    "7": {
+      "vertex/gemini-3.1-flash-lite": 10.67,
+      "vertex/gemini-3.5-flash": 8.67,
+      "vertex/gemini-3.5-flash-lite": 9.0
+    },
+    "9": {
+      "vertex/gemini-3.1-flash-lite": 1.0,
+      "vertex/gemini-3.5-flash": 4.0,
+      "vertex/gemini-3.5-flash-lite": 2.67
+    },
+    "10": {
+      "vertex/gemini-3.1-flash-lite": 13.0,
+      "vertex/gemini-3.5-flash": 13.0,
+      "vertex/gemini-3.5-flash-lite": 13.0
+    },
+    "11": {
+      "vertex/gemini-3.1-flash-lite": 4.33,
+      "vertex/gemini-3.5-flash": 5.33,
+      "vertex/gemini-3.5-flash-lite": 4.33
+    },
+    "12": {
+      "vertex/gemini-3.1-flash-lite": 3.67,
+      "vertex/gemini-3.5-flash": 5.0,
+      "vertex/gemini-3.5-flash-lite": 6.67
+    }
+  },
+  "juror_share": 0.852,
+  "model_share": 0.01
+}
