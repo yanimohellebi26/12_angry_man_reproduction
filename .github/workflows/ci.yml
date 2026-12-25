@@ -53,3 +53,4 @@ jobs:
         run: |
           jury-sim replay runs/examples/heuristic_seed0.json
           jury-sim replay runs/llm-gemini35flash-12r/run_0000.json
+          jury-sim replay runs/llm-permuted-12r/run_0000.json
